@@ -1,0 +1,1165 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ruge barbería</title>
+<meta name="claude:search" content="Propuesta de diseño navegable para el sitio de Ruge, barbería y cuidado facial: landing minimalista con tipografía editorial grande, fotos reales del local en blanco y negro, ilustraciones de línea en naranja neón, menú de servicios, membresía de un corte al año, plan para empresas, reserva de cita, acceso de clientes para ver o mover su cita y panel de administración con agenda sincronizada desde el plugin Amelia de WordPress.">
+<style>
+@font-face{font-family:"Neue Montreal";src:url(fonts/nm-400.otf) format("opentype");font-weight:400;font-display:swap}
+@font-face{font-family:"Neue Montreal";src:url(fonts/nm-500.otf) format("opentype");font-weight:500;font-display:swap}
+@font-face{font-family:"Neue Montreal";src:url(fonts/nm-700.otf) format("opentype");font-weight:700;font-display:swap}
+@font-face{font-family:"Editorial New";src:url(fonts/en-300.otf) format("opentype");font-weight:300;font-display:swap}
+@font-face{font-family:"Editorial New";src:url(fonts/en-400.otf) format("opentype");font-weight:400;font-display:swap}
+:root{
+  color-scheme:light dark;
+  --o:#ED4D36;--k:#191614;--br:#56493A;--bone:#EAE4DB;
+  --bg:light-dark(#F3EFE9,#141210);
+  --card:light-dark(#FFFFFF,#1D1A17);
+  --ink:light-dark(#191614,#EAE4DB);
+  --mut:light-dark(#7A6F62,#A0958A);
+  --line:light-dark(#DDD5CA,#332D28);
+  --soft:light-dark(#EAE4DB,#26221E);
+  --ring:color-mix(in srgb,var(--o) 50%,transparent);
+  --r:12px;
+  --sans:"Neue Montreal","Helvetica Neue",Arial,system-ui,sans-serif;
+  --serif:"Editorial New","Times New Roman",Georgia,serif;
+}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:80px;scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.5 var(--sans);overflow-x:clip;-webkit-font-smoothing:antialiased}
+img{max-width:100%;display:block}
+a{color:inherit}
+p{margin:0}
+h1,h2,h3{margin:0;font-weight:400;line-height:1}
+.serif{font-family:var(--serif);font-weight:300;text-transform:uppercase;letter-spacing:-.01em}
+.bold{font-family:var(--sans);font-weight:700;text-transform:uppercase;letter-spacing:-.02em}
+.dot{display:inline-block;width:.22em;height:.22em;border-radius:50%;background:var(--o);margin-left:.06em;vertical-align:baseline}
+.wrap{max-width:1320px;margin-inline:auto;padding-inline:max(16px,3.2vw)}
+.mut{color:var(--mut)}
+.small{font-size:14px}
+.row{display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+.between{justify-content:space-between}
+.grid{display:grid;gap:14px}
+.scroll{overflow-x:auto}
+[hidden]{display:none!important}
+.ill{display:block;background:var(--c,var(--o));-webkit-mask:var(--m) center/contain no-repeat;mask:var(--m) center/contain no-repeat}
+.i-rugido{--m:url(a/rugido.png)}.i-rayas{--m:url(a/rayas.png)}.i-navaja{--m:url(a/navaja.png)}.i-peine{--m:url(a/peine.png)}.i-tijeras{--m:url(a/tijeras.png)}.i-tijeras2{--m:url(a/tijeras2.png)}.i-guante{--m:url(a/guante.png)}.i-camiseta{--m:url(a/camiseta.png)}
+.i-script{--m:url(a/script.png)}.i-iso{--m:url(a/iso.png)}.i-word{--m:url(a/wordmark.png)}
+.ph{display:inline-flex;align-items:center;padding:1px 8px;border-radius:999px;border:1px dashed currentColor;font-size:13px;font-weight:500;opacity:.8;white-space:nowrap}
+
+/* ---------- components ---------- */
+.btn{--b:var(--ink);--f:var(--bg);display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:0 20px;border-radius:999px;border:1px solid var(--b);background:var(--b);color:var(--f);font:500 15px/1 var(--sans);cursor:pointer;text-decoration:none;transition:background .15s,color .15s,border-color .15s,opacity .15s,transform .15s;white-space:nowrap}
+.btn:hover{--b:var(--o);--f:#fff}
+.btn:active{transform:scale(.98)}
+.btn:focus-visible,.input:focus-visible,.chip:focus-visible,.slot:focus-visible,.tab:focus-visible,.nl:focus-visible,.side a:focus-visible,.icon-btn:focus-visible,.svc:focus-visible{outline:none;box-shadow:0 0 0 3px var(--ring)}
+.btn:disabled{opacity:.4;cursor:not-allowed;transform:none}
+.btn:disabled:hover{--b:var(--ink);--f:var(--bg)}
+.btn.o{--b:var(--o);--f:#fff}
+.btn.o:hover{--b:var(--ink);--f:var(--bg)}
+.btn.line{background:transparent;color:var(--ink);border-color:var(--line)}
+.btn.line:hover{border-color:var(--ink);background:transparent;color:var(--ink)}
+.btn.ghost{background:transparent;color:var(--ink);border-color:transparent}
+.btn.ghost:hover{background:var(--soft);color:var(--ink)}
+.btn.danger{--b:#C8321E;--f:#fff}
+.btn.sm{min-height:36px;padding:0 14px;font-size:14px}
+.btn.block{width:100%}
+.btn .spin{display:none}
+.btn.loading{pointer-events:none;opacity:.75}
+.btn.loading .spin{display:inline-block}.btn.loading .ic{display:none}
+.spin{width:15px;height:15px;border:2px solid currentColor;border-right-color:transparent;border-radius:50%;animation:sp .7s linear infinite}
+@keyframes sp{to{transform:rotate(1turn)}}
+.icon-btn{display:inline-grid;place-items:center;width:36px;height:36px;border-radius:10px;border:1px solid transparent;background:transparent;color:var(--ink);cursor:pointer}
+.icon-btn:hover{background:var(--soft)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r)}
+.pad{padding:clamp(16px,2vw,24px)}
+.badge{display:inline-flex;align-items:center;gap:6px;height:24px;padding:0 10px;border-radius:999px;font:500 13px/1 var(--sans);border:1px solid var(--line);white-space:nowrap}
+.badge i.d{width:6px;height:6px;border-radius:50%;background:currentColor}
+.b-approved{color:light-dark(#1F7A4D,#6FCF97)}
+.b-pending{color:light-dark(#9A6200,#F4B740)}
+.b-canceled,.b-rejected{color:var(--o)}
+.b-no-show{color:var(--mut)}
+.label{display:block;font-weight:500;font-size:14px;margin-bottom:6px}
+.input{width:100%;min-height:44px;padding:10px 14px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--ink);font:16px var(--sans);transition:border-color .15s,box-shadow .15s}
+.input:hover{border-color:var(--mut)}
+.input[aria-invalid=true]{border-color:var(--o)}
+.input:disabled{opacity:.5;cursor:not-allowed}
+.help{font-size:13px;color:var(--mut);margin-top:6px}
+.err{font-size:13px;color:var(--o);margin-top:6px}
+.field{margin-bottom:14px}
+.tabs{display:inline-flex;padding:3px;gap:2px;border-radius:999px;border:1px solid var(--line)}
+.tab{min-height:34px;padding:0 14px;border-radius:999px;border:0;background:transparent;color:var(--mut);font:500 14px var(--sans);cursor:pointer}
+.tab:hover{color:var(--ink)}
+.tab[aria-selected=true]{background:var(--ink);color:var(--bg)}
+.chip{min-height:52px;padding:6px 14px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--ink);font:500 14px/1.2 var(--sans);cursor:pointer;text-align:center}
+.chip:hover{border-color:var(--ink)}
+.chip[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.chip b{display:block;font-size:18px}
+.slot{min-height:44px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--ink);font:500 15px var(--sans);cursor:pointer}
+.slot:hover:not(:disabled){border-color:var(--o);color:var(--o)}
+.slot[aria-pressed=true]{background:var(--o);border-color:var(--o);color:#fff}
+.slot:disabled{text-decoration:line-through;opacity:.35;cursor:not-allowed}
+.slots{display:grid;grid-template-columns:repeat(auto-fill,minmax(84px,1fr));gap:8px}
+.days{display:flex;gap:8px;overflow-x:auto;padding-bottom:4px;scroll-snap-type:x mandatory}
+.days .chip{flex:none;scroll-snap-align:start;min-width:70px}
+dialog{border:1px solid var(--line);border-radius:16px;padding:0;background:var(--card);color:var(--ink);width:min(560px,calc(100vw - 24px));box-shadow:0 30px 80px rgb(0 0 0/.25)}
+dialog::backdrop{background:rgb(20 18 16/.6)}
+.dlg-h{display:flex;justify-content:space-between;align-items:start;gap:12px;padding:20px 20px 0}
+.dlg-b{padding:16px 20px}
+.dlg-f{display:flex;gap:10px;justify-content:flex-end;flex-wrap:wrap;padding:0 20px 20px}
+.toast{position:fixed;left:50%;bottom:20px;transform:translate(-50%,20px);opacity:0;background:var(--ink);color:var(--bg);padding:12px 18px;border-radius:999px;font-weight:500;display:flex;gap:10px;align-items:center;transition:.25s;z-index:60;max-width:calc(100vw - 32px);pointer-events:none}
+.toast::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--o);flex:none}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+.menu{position:absolute;right:0;top:40px;z-index:20;min-width:190px;padding:6px;background:var(--card);border:1px solid var(--line);border-radius:12px;box-shadow:0 12px 30px rgb(0 0 0/.12)}
+.menu button{display:flex;width:100%;gap:10px;align-items:center;min-height:38px;padding:0 10px;border:0;background:none;color:var(--ink);font:500 14px var(--sans);border-radius:8px;cursor:pointer;text-align:left}
+.menu button:hover,.menu button:focus-visible{background:var(--soft);outline:none}
+.menu button:disabled{opacity:.35;cursor:not-allowed}
+.menu .danger{color:var(--o)}
+svg.lucide{width:17px;height:17px;stroke-width:1.8;flex:none}
+
+/* ---------- nav ---------- */
+.nav{position:sticky;top:0;z-index:30;background:color-mix(in srgb,var(--bg) 90%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.nav .wrap{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:20px;min-height:68px}
+.logo{display:block;width:96px;height:33px;--c:var(--ink)}
+.nls{display:flex;gap:28px}
+.nl{text-decoration:none;font-weight:500;font-size:15px;padding:6px 0;border-bottom:1px solid transparent}
+.nl:hover{border-color:var(--o);color:var(--o)}
+.nav .row{justify-self:end}
+@media(max-width:860px){.nls{display:none}.nav .wrap{grid-template-columns:auto 1fr}}
+
+/* ---------- hero ---------- */
+.hero{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:clamp(20px,3vw,48px);padding-block:clamp(24px,4vw,56px) clamp(32px,5vw,72px);align-items:end}
+.hero h1{font-size:clamp(40px,6.2vw,92px);line-height:.95}
+.hero h1 span{display:block}
+.hero .intro{max-width:34ch;font-size:clamp(17px,1.4vw,20px);color:var(--mut);margin-bottom:clamp(28px,6vw,96px)}
+.hero .intro b{color:var(--ink);font-weight:500}
+.hero .cta{margin-top:clamp(24px,3vw,40px)}
+.photo{position:relative;aspect-ratio:4/5;overflow:hidden;border-radius:4px;background:#ccc}
+.photo img{width:100%;height:100%;object-fit:cover;object-position:50% 35%;filter:grayscale(1) contrast(1.05);transition:filter .6s}
+.photo:hover img{filter:none}
+.photo .ill{position:absolute;pointer-events:none}
+.photo .tag{position:absolute;left:12px;bottom:12px;right:12px;display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;background:var(--bg);color:var(--ink);border-radius:999px;padding:6px 6px 6px 16px;font-size:14px}
+.pulse{width:8px;height:8px;border-radius:50%;background:#1F9D5C;display:inline-block;margin-right:8px;box-shadow:0 0 0 0 rgb(31 157 92/.5);animation:pu 1.8s infinite}
+@keyframes pu{70%{box-shadow:0 0 0 7px rgb(31 157 92/0)}}
+@media(max-width:860px){.hero{grid-template-columns:1fr}.hero .intro{margin-bottom:24px}.photo{aspect-ratio:4/3}}
+
+.strip{border-block:1px solid var(--line);overflow:hidden}
+.strip div{display:flex;width:max-content;animation:mq 40s linear infinite}
+.strip span{display:flex;align-items:center;gap:12px;padding:14px 22px;font:500 15px var(--sans);white-space:nowrap}
+.strip .ill{width:26px;height:26px}
+@keyframes mq{to{transform:translateX(-50%)}}
+
+/* ---------- services list ---------- */
+.band{padding-block:clamp(56px,8vw,120px)}
+.sec-h{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px;align-items:end;margin-bottom:clamp(24px,4vw,48px)}
+.sec-h h2{font-size:clamp(40px,6vw,88px);line-height:.95}
+.sec-h p{max-width:40ch;justify-self:end;font-size:17px;color:var(--mut)}
+@media(max-width:760px){.sec-h{grid-template-columns:1fr}.sec-h p{justify-self:start}}
+.svcs{border-top:1px solid var(--ink)}
+.svc{position:relative;display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1.3fr) auto;gap:20px;align-items:center;padding:clamp(18px,2.4vw,28px) clamp(8px,1.2vw,16px);border-bottom:1px solid var(--line);cursor:pointer;transition:background .25s,color .25s;overflow:hidden}
+.svc h3{font-size:clamp(28px,3.4vw,52px);line-height:1}
+.svc-g{margin:36px 0 0;padding:0 0 10px;font-size:13px;font-weight:500;letter-spacing:.08em;text-transform:uppercase;color:var(--o);border-bottom:1px solid var(--line)}
+.svc-g:first-child{margin-top:0}
+.svc .new{font-size:11px;font-weight:500;letter-spacing:.06em;color:var(--o);border:1px solid currentColor;border-radius:999px;padding:3px 7px;vertical-align:top;margin-left:6px;font-family:'Neue Montreal',sans-serif}
+.svc:hover .new{color:#fff}
+.svc .meta small.pr{font-size:clamp(20px,1.8vw,26px);font-weight:500;color:inherit}
+.svc .say{font-size:17px;max-width:40ch;position:relative}
+.svc .meta{display:flex;align-items:center;gap:14px;justify-self:end;position:relative}
+.svc .meta small{font-size:14px;color:var(--mut);text-align:right;transition:color .25s}
+.svc .go{display:grid;place-items:center;width:48px;height:48px;border-radius:50%;border:1px solid var(--line);transition:.25s}
+.svc .ill{position:absolute;left:34%;top:50%;width:130px;height:130px;transform:translate(0,-50%) rotate(-12deg) scale(.6);opacity:0;transition:.35s;--c:rgb(255 255 255/.35)}
+.svc:hover{background:var(--o);color:#fff}
+.svc:hover .meta small{color:#fff}
+.svc:hover .go{background:#fff;color:var(--o);border-color:#fff;transform:rotate(-45deg)}
+.svc .peek{position:absolute;left:var(--px,40%);top:50%;width:170px;aspect-ratio:4/5;object-fit:cover;border-radius:4px;pointer-events:none;opacity:0;transform:translate(-50%,-50%) rotate(-6deg) scale(.7);transition:opacity .25s,transform .35s;z-index:2;box-shadow:0 18px 40px rgb(0 0 0/.25)}
+.svc:hover .peek{opacity:1;transform:translate(-50%,-50%) rotate(-3deg) scale(1)}
+.svc h3,.svc .say,.svc .meta{z-index:1}
+@media(max-width:860px){.svc{grid-template-columns:1fr auto}.svc .say{grid-column:1/-1;grid-row:2}.svc .peek{display:none}}
+
+/* ---------- split ---------- */
+.split{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.split>div{padding:clamp(24px,4vw,64px)}
+.gal{padding:clamp(56px,8vw,110px) 0}
+.gal-t{overflow:hidden;mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent)}
+.gal-r{display:flex;gap:14px;width:max-content;animation:mq 60s linear infinite}
+.gal-t:hover .gal-r{animation-play-state:paused}
+.gal-t figure{flex:none;margin:0;height:clamp(280px,36vw,460px);position:relative;overflow:hidden;border-radius:4px}
+.gal-t img{height:100%;width:auto;display:block;filter:grayscale(1);transition:filter .5s,transform .6s}
+.gal-t figure:hover img{filter:none;transform:scale(1.03)}
+.gal-t figcaption{position:absolute;left:12px;bottom:10px;color:#fff;font-size:14px;font-weight:500;text-shadow:0 1px 10px rgb(0 0 0/.5)}
+.duo{display:grid;grid-template-columns:1fr 1fr;gap:0}
+.duo .photo{margin:0;border-radius:0;aspect-ratio:4/5}
+.duo figcaption{position:absolute;left:16px;bottom:14px;color:#fff;font-family:var(--serif);font-weight:300;text-transform:uppercase;font-size:clamp(20px,2vw,30px);text-shadow:0 1px 12px rgb(0 0 0/.4)}
+@media(max-width:600px){.duo{grid-template-columns:1fr}}
+.split .photo{aspect-ratio:auto;height:100%;min-height:420px;border-radius:0}
+.tools{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-top:1px solid var(--line);border-left:1px solid var(--line);margin-top:32px}
+.tool{border-right:1px solid var(--line);border-bottom:1px solid var(--line);padding:18px 14px;display:grid;gap:10px;justify-items:center;text-align:center;font-size:14px;transition:background .2s}
+.tool .ill{width:72px;height:72px;--c:var(--ink);transition:transform .3s}
+.tool:hover{background:var(--card)}
+.tool:hover .ill{--c:var(--o);transform:rotate(-10deg) scale(1.1)}
+@media(max-width:860px){.split{grid-template-columns:1fr}.split .photo{min-height:360px}}
+
+/* ---------- membership ---------- */
+.mem{background:var(--o);color:#fff;position:relative;overflow:hidden}
+.mem-top{display:grid;grid-template-columns:auto minmax(0,1fr);gap:clamp(24px,4vw,64px);align-items:end;position:relative}
+.plans{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin-top:48px;border-top:1px solid rgb(255 255 255/.4);border-bottom:1px solid rgb(255 255 255/.4);position:relative}
+.plan{padding:28px clamp(16px,2vw,28px);border-right:1px solid rgb(255 255 255/.4);display:flex;flex-direction:column;gap:6px;transition:background .25s,color .25s}
+.plan:last-child{border-right:0}
+.plan{position:relative}
+.pcard{position:absolute;right:14px;top:0;width:min(78%,250px);height:auto;pointer-events:none;opacity:0;transform:translateY(-10%) rotate(4deg) scale(.85);transform-origin:bottom center;transition:opacity .25s,transform .45s cubic-bezier(.2,1.4,.4,1);filter:drop-shadow(0 14px 24px rgb(0 0 0/.3));z-index:3}
+.plan:hover .pcard,.plan:focus-within .pcard{opacity:1;transform:translateY(-78%) rotate(-5deg) scale(1)}
+@media(hover:none){.pcard{position:static;opacity:1;transform:none;width:70%;margin:-8px 0 14px}}
+
+.plan p{margin:0}
+.plan .pn{font-family:var(--serif);font-weight:300;font-size:clamp(26px,2.4vw,36px);line-height:1;text-transform:uppercase}
+.plan .inc{opacity:.9;margin-bottom:18px}
+.plan .was{font-size:14px;opacity:.85}
+.plan .price{font-weight:700;font-size:clamp(40px,4vw,60px);line-height:1;letter-spacing:-.02em}
+.plan .price small{font-size:16px;font-weight:500;margin-left:4px}
+.plan .save{align-self:flex-start;background:#191614;color:#fff;border-radius:999px;padding:4px 12px;font-size:14px;font-weight:500;margin:6px 0 20px}
+.plan .btn{margin-top:auto;align-self:flex-start}
+.plan:hover,.plan.hot{background:#F3EFE9;color:#191614}
+.plan:hover .save,.plan.hot .save{background:var(--o)}
+.mem .one{font:300 clamp(140px,22vw,320px)/.78 var(--serif);letter-spacing:-.04em}
+.mem h2{font-size:clamp(36px,4.6vw,68px);line-height:.95}
+.mem .lead{font-size:clamp(17px,1.4vw,20px);max-width:40ch;margin-top:18px;opacity:.95}
+.mem ul{list-style:none;margin:28px 0 0;padding:0;border-top:1px solid rgb(255 255 255/.4)}
+.mem li{display:flex;justify-content:space-between;gap:16px;padding:14px 0;border-bottom:1px solid rgb(255 255 255/.4);flex-wrap:wrap}
+.mem>.ill{position:absolute;right:-40px;top:-30px;width:280px;height:280px;--c:rgb(255 255 255/.25);transform:rotate(18deg)}
+.mem .btn{--b:#191614;--f:#fff}
+.mem .btn:hover{--b:#fff;--f:#191614}
+.mem .btn.ghost{color:#fff;background:transparent;border-color:rgb(255 255 255/.5)}
+@media(max-width:860px){.mem-top{grid-template-columns:1fr}.mem .one{line-height:.7}.plans{grid-template-columns:1fr}.plan{border-right:0;border-bottom:1px solid rgb(255 255 255/.4)}}
+
+/* ---------- companies ---------- */
+.biz{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);border:1px solid var(--ink)}
+.biz>div{padding:clamp(22px,3.4vw,48px)}
+.biz>div+div{border-left:1px solid var(--ink)}
+.biz h2{font-size:clamp(36px,4.6vw,68px);line-height:.95}
+.steps{margin-top:32px;border-top:1px solid var(--line)}
+.step{display:flex;gap:16px;align-items:baseline;padding:14px 0;border-bottom:1px solid var(--line)}
+.step b{font:300 26px/1 var(--serif);color:var(--o);width:32px;flex:none}
+.heads{display:flex;flex-wrap:wrap;gap:4px;margin-top:8px}
+.heads i{width:14px;height:14px;border-radius:50%;background:var(--o)}
+.heads i.off{background:var(--soft)}
+@media(max-width:860px){.biz{grid-template-columns:1fr}.biz>div+div{border-left:0;border-top:1px solid var(--ink)}}
+
+/* ---------- footer ---------- */
+.foot{background:#191614;color:#EAE4DB}
+.foot .big{width:100%;aspect-ratio:700/240;--c:var(--o)}
+.foot-g{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:24px;padding-top:32px;margin-top:32px;border-top:1px solid #3A332D}
+.foot a{text-decoration:none}.foot a:hover{color:var(--o)}
+.foot .mut{color:#A0958A}
+.store{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:24px;align-items:end;margin-bottom:56px}
+.store img{width:100%;border-radius:4px;filter:grayscale(1)}
+@media(max-width:860px){.store{grid-template-columns:1fr}}
+
+/* ---------- auth ---------- */
+.auth{min-height:calc(100vh - 69px);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+.auth-art{position:relative;background:#191614;color:#EAE4DB;padding:clamp(24px,4vw,56px);display:flex;flex-direction:column;justify-content:space-between;gap:24px;overflow:hidden}
+.auth-art h2{font-size:clamp(40px,5.4vw,80px);line-height:.95;position:relative}
+.auth-art>.ill.deco{position:absolute;right:-10px;bottom:-30px;width:min(300px,50%);aspect-ratio:420/618;--c:var(--o)}
+.auth-f{display:grid;place-items:center;padding:clamp(24px,4vw,56px) 16px}
+.auth-f .card{width:min(420px,100%)}
+.demo{border:1px dashed var(--line);border-radius:10px;padding:12px;font-size:14px;color:var(--mut)}
+@media(max-width:820px){.auth{grid-template-columns:1fr}.auth-art{min-height:260px}}
+
+/* ---------- client ---------- */
+.cl-g{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:14px}
+.appt{position:relative;background:var(--o);color:#fff;border-radius:var(--r);padding:clamp(20px,3vw,36px);display:flex;flex-direction:column;gap:22px;justify-content:space-between;min-height:360px;overflow:hidden}
+.appt>*{position:relative}
+.appt .when{font:300 clamp(52px,7.4vw,104px)/.9 var(--serif);text-transform:uppercase;letter-spacing:-.02em}
+.appt>.ill{position:absolute;right:-30px;top:-20px;width:240px;height:240px;--c:rgb(255 255 255/.25)}
+.appt .btn{--b:#fff;--f:#191614}
+.appt .btn:hover{--b:#191614;--f:#fff}
+.appt .btn.line{color:#fff;border-color:rgb(255 255 255/.55);background:transparent}
+.kv{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;border-top:1px solid rgb(255 255 255/.4);padding-top:16px}
+.kv small{display:block;opacity:.8;font-size:13px}
+.kv b{font-size:17px;font-weight:500}
+.meter{height:8px;border-radius:999px;background:var(--soft);overflow:hidden}
+.meter i{display:block;height:100%;background:var(--o)}
+.hist{list-style:none;margin:0;padding:0}
+.hist li{display:flex;justify-content:space-between;gap:12px;padding:12px 0;border-bottom:1px solid var(--line);flex-wrap:wrap}
+.hist li:last-child{border:0}
+@media(max-width:880px){.cl-g{grid-template-columns:1fr}}
+@media(max-width:480px){.kv{grid-template-columns:1fr 1fr}}
+
+/* ---------- admin ---------- */
+.adm{display:grid;grid-template-columns:232px minmax(0,1fr);min-height:calc(100vh - 69px)}
+.side{border-right:1px solid var(--line);padding:16px;display:flex;flex-direction:column;gap:2px}
+.side a{display:flex;align-items:center;gap:10px;min-height:40px;padding:0 12px;border-radius:10px;text-decoration:none;font-weight:500;color:var(--mut)}
+.side a:hover{background:var(--soft);color:var(--ink)}
+.side a[aria-current=page]{background:var(--ink);color:var(--bg)}
+.side .sync-box{margin-top:auto;border:1px solid var(--line);border-radius:12px;padding:12px;font-size:13px}
+.adm-main{padding:clamp(16px,2.6vw,32px);display:grid;gap:16px;align-content:start}
+.adm-main h2{font-size:clamp(32px,4vw,52px)}
+.kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+.kpi b{display:block;font:300 48px/1 var(--serif);margin-top:10px}
+.kpi .d{font-size:13px;margin-top:6px}
+.kpi.hot{background:var(--o);color:#fff;border-color:var(--o)}
+.kpi.hot .mut{color:#fff;opacity:.85}
+.bar{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.search{position:relative;flex:1 1 220px}
+.search svg{position:absolute;left:12px;top:13px;color:var(--mut)}
+.search .input{padding-left:38px}
+select.input{appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' fill='none' stroke='%237A6F62' stroke-width='2' viewBox='0 0 24 24'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 12px center;padding-right:36px;width:auto}
+table{width:100%;border-collapse:collapse;font-size:15px}
+th{text-align:left;font-weight:500;font-size:13px;color:var(--mut);padding:12px 14px;border-bottom:1px solid var(--line)}
+td{padding:12px 14px;border-bottom:1px solid var(--line);vertical-align:middle}
+tbody tr{transition:background .12s}
+tbody tr:hover{background:var(--soft)}
+tbody tr:last-child td{border-bottom:0}
+.who{display:flex;gap:10px;align-items:center}
+.av{width:30px;height:30px;border-radius:50%;display:grid;place-items:center;font:500 12px var(--sans);flex:none;background:var(--soft);color:var(--ink)}
+.empty{padding:40px 16px;text-align:center;color:var(--mut)}
+.subnav{display:flex;gap:6px;overflow-x:auto;overflow-y:hidden;scrollbar-width:none;border-bottom:1px solid var(--line);margin-bottom:22px}
+.subnav a{display:inline-flex;align-items:center;gap:8px;white-space:nowrap;text-decoration:none;font-weight:500;color:var(--mut);padding:12px 6px;margin-right:14px;border-bottom:2px solid transparent;margin-bottom:-1px}
+.subnav a:hover{color:var(--ink)}
+.subnav a[aria-current=page]{color:var(--ink);border-color:var(--o)}
+.subnav svg{width:16px;height:16px}
+.sec-g{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:14px;align-items:start}
+.sw{position:relative;display:inline-flex;align-items:center;gap:10px;cursor:pointer;font-size:15px}
+.sw input{position:absolute;opacity:0;width:1px;height:1px}
+.sw i{flex:none;width:40px;height:24px;border-radius:999px;background:var(--soft);border:1px solid var(--line);position:relative;transition:.2s}
+.sw i::after{content:"";position:absolute;top:2px;left:2px;width:18px;height:18px;border-radius:50%;background:var(--card);box-shadow:0 1px 3px rgb(0 0 0/.25);transition:.2s}
+.sw input:checked+i{background:var(--o);border-color:var(--o)}
+.sw input:checked+i::after{transform:translateX(16px)}
+.sw input:focus-visible+i{box-shadow:0 0 0 3px var(--ring)}
+.opt{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:14px 0;border-bottom:1px solid var(--line)}
+.opt:last-child{border-bottom:0}
+.pm{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:14px;align-items:center;padding:14px;border:1px solid var(--line);border-radius:10px}
+.pm+.pm{margin-top:10px}
+.pm.def{border-color:var(--o)}
+.brand{width:48px;height:32px;border-radius:6px;display:grid;place-items:center;font:700 11px var(--sans);letter-spacing:.04em;color:#fff}
+.prov{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:14px;align-items:center;padding:16px;border:1px solid var(--line);border-radius:10px}
+.prov+.prov{margin-top:10px}
+.thumb{width:52px;height:52px;border-radius:8px;object-fit:cover;display:block;background:var(--soft)}
+.drop{display:grid;place-items:center;gap:6px;text-align:center;border:1.5px dashed var(--line);border-radius:12px;padding:18px;cursor:pointer;color:var(--mut);font-size:14px;transition:.2s;position:relative;overflow:hidden;min-height:150px}
+.drop:hover,.drop.over{border-color:var(--o);color:var(--o)}
+.drop img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.drop input{position:absolute;opacity:0;width:1px;height:1px}
+.log{list-style:none;margin:0;padding:0;font-size:14px}
+.log li{display:grid;grid-template-columns:64px 10px minmax(0,1fr);gap:10px;align-items:center;padding:9px 0;border-bottom:1px solid var(--line)}
+.log li:last-child{border-bottom:0}
+.log .d{width:8px;height:8px;border-radius:50%;background:#1F9D5C}
+.log .d.w{background:var(--o)}
+.kv2{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:12px}
+.kv2 div{border:1px solid var(--line);border-radius:10px;padding:10px 12px}
+.kv2 small{display:block;color:var(--mut);font-size:12px}
+.kv2 b{font-size:20px;font-weight:500}
+textarea.input{min-height:84px;resize:vertical}
+@media(max-width:900px){.sec-g{grid-template-columns:1fr}}
+.menu-h{padding-top:clamp(28px,4vw,56px)}
+.fchips{display:flex;gap:8px;flex-wrap:wrap;margin-top:28px}
+.fchips .chip{padding:8px 16px}
+.menu-g{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:clamp(20px,3vw,40px);align-items:start;padding-top:24px;padding-bottom:120px}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:14px}
+.mcard{position:relative;display:flex;flex-direction:column;border:1px solid var(--line);border-radius:6px;overflow:hidden;background:var(--bg);text-align:left;color:inherit;font:inherit;padding:0;cursor:pointer;transition:border-color .2s,transform .2s}
+.mcard:hover{border-color:var(--ink);transform:translateY(-2px)}
+.mcard:focus-visible{outline:none;box-shadow:0 0 0 3px var(--ring)}
+.mcard .pic{aspect-ratio:4/3;overflow:hidden;background:var(--soft);display:block}
+.mcard .pic img{width:100%;height:100%;object-fit:cover;filter:grayscale(1);transition:filter .4s,transform .5s}
+.mcard:hover .pic img,.mcard[aria-pressed=true] .pic img{filter:none;transform:scale(1.04)}
+.mcard .bd{padding:14px 16px 16px;display:flex;flex-direction:column;gap:6px;flex:1}
+.mcard .g{font-size:12px;font-weight:500;letter-spacing:.08em;text-transform:uppercase;color:var(--o)}
+.mcard h3{font-family:var(--serif);font-weight:300;text-transform:uppercase;font-size:24px;line-height:1;margin:0}
+.mcard .say{font-size:14px;color:var(--mut);margin:0}
+.mcard .ft{display:flex;justify-content:space-between;align-items:center;margin-top:auto;padding-top:10px}
+.mcard .pr{font-weight:700;font-size:20px}
+.mcard .add{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--line);border-radius:999px;padding:6px 12px;font-size:14px;font-weight:500;transition:.2s}
+.mcard:hover .add{border-color:var(--ink)}
+.mcard[aria-pressed=true]{border-color:var(--o);box-shadow:inset 0 0 0 1px var(--o)}
+.mcard[aria-pressed=true] .add{background:var(--o);border-color:var(--o);color:#fff}
+.mcard .ck{position:absolute;top:10px;right:10px;width:30px;height:30px;border-radius:50%;background:var(--o);color:#fff;display:grid;place-items:center;opacity:0;transform:scale(.5);transition:.25s}
+.mcard[aria-pressed=true] .ck{opacity:1;transform:scale(1)}
+.mcard .ck svg{width:16px;height:16px}
+.cart{position:sticky;top:96px}
+.cart-in{border:1px solid var(--line);border-radius:8px;padding:20px}
+.cart-l{list-style:none;margin:16px 0 0;padding:0}
+.cart-l li{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:10px;align-items:center;padding:10px 0;border-bottom:1px solid var(--line);font-size:15px}
+.cart-l .x{border:0;background:none;color:var(--mut);cursor:pointer;padding:4px;border-radius:6px;display:grid}
+.cart-l .x:hover{color:var(--o)}
+.cart-l .x svg{width:16px;height:16px}
+.cart .empty{padding:20px 0}
+.cart-t{display:flex;justify-content:space-between;align-items:baseline;margin-top:14px}
+.cart-t b{font-size:32px;font-weight:700}
+.cart-bar{position:fixed;left:12px;right:12px;bottom:12px;z-index:40;display:flex;justify-content:space-between;align-items:center;gap:10px;background:#191614;color:#fff;border-radius:999px;padding:8px 8px 8px 20px}
+.cart-bar .btn{--b:var(--o);--f:#fff}
+@media(min-width:901px){.cart-bar{display:none!important}}
+@media(max-width:900px){.menu-g{grid-template-columns:1fr}.cart{position:static}}
+
+.adm-g{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px}
+.bars{display:grid;gap:12px}
+.bar-r{display:grid;grid-template-columns:70px minmax(0,1fr) 44px;gap:10px;align-items:center;font-size:14px}
+.bar-t{height:8px;border-radius:999px;background:var(--soft);overflow:hidden}
+.bar-t i{display:block;height:100%;background:var(--ink);border-radius:999px}
+.bar-r.top .bar-t i{background:var(--o)}
+.code{background:#191614;color:#EAE4DB;border-radius:10px;padding:14px;font:13px/1.6 ui-monospace,SFMono-Regular,Menlo,monospace;margin:0;overflow-x:auto}
+.code-w{position:relative}
+.code-w .btn{position:absolute;top:8px;right:8px;--b:#3A332D;--f:#EAE4DB}
+.route{border:1px solid var(--line);border-radius:10px;padding:14px;display:grid;gap:6px}
+.route.rec{border-color:var(--o)}
+.td-act{position:relative;text-align:right;width:56px}
+@media(max-width:1080px){.kpis{grid-template-columns:repeat(2,minmax(0,1fr))}.adm-g{grid-template-columns:1fr}}
+@media(max-width:820px){.adm{grid-template-columns:1fr}.side{flex-direction:row;overflow-x:auto;border-right:0;border-bottom:1px solid var(--line);padding:8px 12px}.side a{flex:none}.side .sync-box,.side .sh{display:none}}
+@media(max-width:600px){table{font-size:14px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;position:relative;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 14px;padding-inline-start:calc(14px + 7em);text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:6.5em;margin-inline-start:-7em;white-space:normal;color:var(--mut);font-size:13px}.stack td:empty{display:none}.stack .td-act{position:absolute;top:6px;right:4px;padding:0;width:auto}.stack .td-act::before{display:none}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+
+<header class="nav">
+  <div class="wrap">
+    <a href="#inicio" aria-label="Ruge, inicio"><span class="ill i-script logo"></span></a>
+    <nav class="nls" aria-label="Secciones">
+      <a class="nl" href="#menu">Servicios</a>
+      <a class="nl" href="#membresia">Membresía</a>
+      <a class="nl" href="#empresas">Empresas</a>
+    </nav>
+    <div class="row">
+      <a class="btn ghost sm" href="#entrar" id="navLogin"><i data-lucide="user-round"></i>Entrar</a>
+      <button class="btn o sm" data-book>Reservar</button>
+    </div>
+  </div>
+</header>
+
+<!-- ================= HOME ================= -->
+<main id="v-home">
+  <section class="wrap hero" id="inicio">
+    <div>
+      <p class="intro"><b>Barbería y self care.</b> Entras con lo que traes; sales con algo que suena distinto cuando pasas la mano por la nuca.</p>
+      <h1><span class="serif">Corto</span><span class="serif">a los lados,</span><span class="serif">largo arriba,</span><span class="bold">Flow abajo<span class="dot"></span></span></h1>
+      <div class="row cta">
+        <button class="btn o" data-book>Aparta tu silla</button>
+        <a class="btn line" href="#servicios">Ver el menú</a>
+      </div>
+    </div>
+    <figure class="photo" style="margin:0">
+      <img src="a/p-mullet.jpg" alt="Cliente de perfil con mullet texturizado y desvanecido">
+      <span class="ill i-rayas" style="width:30%;aspect-ratio:420/625;right:5%;top:5%"></span>
+      <div class="tag"><span><span class="pulse"></span>Siguiente silla: <b id="nextSlot">hoy 18:30</b></span><button class="btn sm" data-book>Tomarla</button></div>
+    </figure>
+  </section>
+
+  <div class="strip" aria-hidden="true"><div id="strip"></div></div>
+
+  <section class="band" id="servicios">
+    <div class="wrap">
+      <div class="sec-h">
+        <h2><span class="serif">El menú,</span><br><span class="bold">sin rodeos<span class="dot"></span></span></h2>
+        <p>Cabello, barba y ahora también la cara. Toca uno y aparta.</p>
+      </div>
+      <div class="svcs" id="svcs"></div>
+      <div class="row" style="margin-top:28px;justify-content:space-between;align-items:center;gap:16px"><p class="mut" style="margin:0">¿Más de uno? Junta servicios en tu cita y te decimos cuánto tiempo te toca de silla.</p><a class="btn o" href="#menu">Armar mi cita</a></div>
+    </div>
+  </section>
+
+
+  <section class="split">
+    <figure class="photo" style="margin:0"><img src="a/p-barbero.jpg" alt="Barbero peinando a un cliente en Ruge" style="object-position:40% 30%"></figure>
+    <div style="display:flex;flex-direction:column;justify-content:center">
+      <h2 style="font-size:clamp(36px,4.4vw,64px);line-height:.95"><span class="serif">Navaja tibia,</span><br><span class="serif">peine que no jala,</span><br><span class="bold">nuca de estreno<span class="dot"></span></span></h2>
+      <p class="mut" style="margin-top:20px;max-width:42ch;font-size:17px">Nada de catálogo de fotos. Nos cuentas cómo te quieres sentir y lo resolvemos con las manos.</p>
+      <div class="tools">
+        <div class="tool"><span class="ill i-navaja"></span>Navaja</div>
+        <div class="tool"><span class="ill i-peine"></span>Peine</div>
+        <div class="tool"><span class="ill i-tijeras"></span>Tijeras</div>
+      </div>
+    </div>
+  </section>
+
+  <section class="band mem" id="membresia">
+    <span class="ill i-rugido" aria-hidden="true"></span>
+    <div class="wrap">
+      <div class="mem-top">
+        <div class="one" aria-hidden="true">12</div>
+        <div>
+          <p style="font-weight:500">Membresía Ruge · 12 meses</p>
+          <h2 style="margin-top:12px"><span class="serif">Pimpéate todo el año</span><br><span class="bold">sin volver a pagar.</span></h2>
+          <p class="lead">Pagas una vez y cada mes te toca silla. Sin caja, sin cartera, sin pensarle: lo apartas desde tu cuenta.</p>
+        </div>
+      </div>
+      <div class="plans">
+        <article class="plan"><img class="pcard" src="a/m-corte.png" alt="Tarjeta de membresía Corte mensual" loading="lazy"><p class="pn">Corte mensual</p><p class="inc">1 corte al mes</p>
+          <p class="was">Sin membresía <s>$4,200</s></p><p class="price">$3,400<small>/año</small></p><p class="save">Ahorras $800</p>
+          <button class="btn" data-join>Lo quiero</button></article>
+        <article class="plan hot"><img class="pcard" src="a/m-trim.png" alt="Tarjeta de membresía Corte y trim" loading="lazy"><p class="pn">Corte y trim</p><p class="inc">1 corte y 1 trim de barba al mes</p>
+          <p class="was">Sin membresía <s>$6,240</s></p><p class="price">$5,340<small>/año</small></p><p class="save">Ahorras $900</p>
+          <button class="btn" data-join>Lo quiero</button></article>
+        <article class="plan"><img class="pcard" src="a/m-ritual.png" alt="Tarjeta de membresía Corte y ritual de barba" loading="lazy"><p class="pn">Corte y ritual de barba</p><p class="inc">1 corte y 1 ritual de barba al mes</p>
+          <p class="was">Sin membresía <s>$7,200</s></p><p class="price">$6,250<small>/año</small></p><p class="save">Ahorras $950</p>
+          <button class="btn" data-join>Lo quiero</button></article>
+      </div>
+      <div class="row" style="margin-top:24px;justify-content:space-between;align-items:center"><span style="opacity:.9">Precios en MXN.</span><a class="btn ghost" href="#entrar">Ya soy miembro</a></div>
+    </div>
+  </section>
+
+  <section class="band" id="empresas">
+    <div class="wrap">
+      <div class="biz">
+        <div>
+          <p class="mut" style="font-weight:500">Para empresas</p>
+          <h2 style="margin-top:12px"><span class="serif">Tu equipo llega</span><br><span class="serif">a la junta</span><br><span class="bold">oliendo a recién<span class="dot"></span></span></h2>
+          <p class="mut" style="margin-top:18px;max-width:42ch;font-size:17px">Suma a tus empleados a la membresía con precio preferente. Tú pagas una factura; ellos solo escogen hora.</p>
+          <div class="steps">
+            <div class="step"><b>i</b><span>Nos dices cuántas cabezas son</span></div>
+            <div class="step"><b>ii</b><span>Te mandamos tarifa preferente y factura</span></div>
+            <div class="step"><b>iii</b><span>Cada quien aparta su silla con su cuenta</span></div>
+          </div>
+        </div>
+        <div>
+          <form id="bizForm" novalidate>
+            <h3 style="font-size:24px;font-weight:500">Cotiza para tu equipo</h3>
+            <p class="mut small" style="margin:6px 0 20px">Respondemos con precio preferente por persona.</p>
+            <div class="field"><label class="label" for="bz-co">Empresa</label><input class="input" id="bz-co" placeholder="Nombre de la empresa"></div>
+            <div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(180px,1fr))">
+              <div class="field"><label class="label" for="bz-name">Tu nombre</label><input class="input" id="bz-name" placeholder="Quién nos escribe"></div>
+              <div class="field"><label class="label" for="bz-mail">Correo de trabajo</label><input class="input" id="bz-mail" type="email" placeholder="tu@empresa.com"><div class="err" id="bz-mail-e" hidden>Revisa el correo, le falta algo.</div></div>
+            </div>
+            <div class="field">
+              <div class="row between"><label class="label" for="bz-n" style="margin:0">¿Cuántas cabezas?</label><b id="bz-nv" style="font:300 36px/1 var(--serif)">20</b></div>
+              <input id="bz-n" type="range" min="5" max="100" step="5" value="20" style="width:100%;accent-color:#ED4D36;height:44px">
+              <div class="heads" id="heads" aria-hidden="true"></div>
+              <div class="help">Precio preferente por persona: <span class="ph">por definir</span></div>
+            </div>
+            <button class="btn o block" id="bzBtn" type="submit"><span class="spin"></span><i data-lucide="arrow-up-right" class="ic"></i>Quiero la cotización</button>
+          </form>
+          <div id="bizOk" hidden style="text-align:center;padding:40px 10px">
+            <span class="ill i-rugido" style="width:96px;height:96px;margin:0 auto 16px"></span>
+            <h3 style="font-size:28px" class="bold">Recibido<span class="dot"></span></h3>
+            <p class="mut" style="margin:8px auto 18px;max-width:34ch">Te escribimos con la tarifa para <b id="bizOkN">20</b> personas. (Demo: no se envía nada.)</p>
+            <button class="btn line" id="bizAgain">Enviar otra</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="gal" aria-label="Fotos de Ruge">
+    <div class="wrap row" style="justify-content:space-between;align-items:end;gap:16px;margin-bottom:22px">
+      <h2 style="font-size:clamp(32px,4vw,56px);line-height:.95"><span class="serif">Así suena</span><br><span class="bold">la casa<span class="dot"></span></span></h2>
+      <p class="mut" style="max-width:34ch;margin:0">Murales, plática, una fría y el ruido rico de la máquina. Pasa el mouse para frenar.</p>
+    </div>
+    <div class="gal-t"><div class="gal-r"><figure><img src="a/g-grupo.jpg" alt="Sábado de silla llena" loading="lazy"><figcaption>Sábado de silla llena</figcaption></figure><figure><img src="a/g-risa.jpg" alt="Many, al mando" loading="lazy"><figcaption>Many, al mando</figcaption></figure><figure><img src="a/g-chela.jpg" alt="Una fría mientras tanto" loading="lazy"><figcaption>Una fría mientras tanto</figcaption></figure><figure><img src="a/g-lentes.jpg" alt="Recién salido" loading="lazy"><figcaption>Recién salido</figcaption></figure><figure><img src="a/g-many.jpg" alt="Un cortecito con Many" loading="lazy"><figcaption>Un cortecito con Many</figcaption></figure><figure><img src="a/g-lente.jpg" alt="Visto desde el espejo" loading="lazy"><figcaption>Visto desde el espejo</figcaption></figure><figure><img src="a/g-sake.jpg" alt="El de la casa" loading="lazy"><figcaption>El de la casa</figcaption></figure><figure aria-hidden="true"><img src="a/g-grupo.jpg" alt="Sábado de silla llena" loading="lazy"><figcaption>Sábado de silla llena</figcaption></figure><figure aria-hidden="true"><img src="a/g-risa.jpg" alt="Many, al mando" loading="lazy"><figcaption>Many, al mando</figcaption></figure><figure aria-hidden="true"><img src="a/g-chela.jpg" alt="Una fría mientras tanto" loading="lazy"><figcaption>Una fría mientras tanto</figcaption></figure><figure aria-hidden="true"><img src="a/g-lentes.jpg" alt="Recién salido" loading="lazy"><figcaption>Recién salido</figcaption></figure><figure aria-hidden="true"><img src="a/g-many.jpg" alt="Un cortecito con Many" loading="lazy"><figcaption>Un cortecito con Many</figcaption></figure><figure aria-hidden="true"><img src="a/g-lente.jpg" alt="Visto desde el espejo" loading="lazy"><figcaption>Visto desde el espejo</figcaption></figure><figure aria-hidden="true"><img src="a/g-sake.jpg" alt="El de la casa" loading="lazy"><figcaption>El de la casa</figcaption></figure></div></div>
+  </section>
+
+  <footer class="foot band">
+    <div class="wrap">
+      <div class="store">
+        <img src="a/ventana.jpg" alt="Fachada de Ruge con vitrina: corto a los lados, largo arriba, flow abajo">
+        <div>
+          <h2 style="font-size:clamp(32px,3.6vw,52px);line-height:.95"><span class="serif">Pasa,</span><br><span class="bold">la silla está tibia<span class="dot"></span></span></h2>
+          <p class="mut" style="margin-top:16px">Barbería · Self care</p>
+        </div>
+      </div>
+      <span class="ill i-script big" role="img" aria-label="Ruge"></span>
+      <div class="foot-g">
+        <div><b>Dónde</b><p class="mut">Dirección por confirmar</p></div>
+        <div><b>Cuándo</b><p class="mut">L–V 11–9 · S–D 11–5<br><small>Según material de marca, por confirmar</small></p></div>
+        <div><b>Atajos</b><p><a href="#servicios">Servicios</a> · <a href="#membresia">Membresía</a> · <a href="#empresas">Empresas</a></p></div>
+        <div><b>Tu cuenta</b><p><a href="#entrar">Entrar</a> · <a href="#admin">Panel del equipo</a></p></div>
+      </div>
+    </div>
+  </footer>
+</main>
+
+<!-- ================= LOGIN ================= -->
+<main id="v-menu" hidden>
+  <section class="wrap menu-h">
+    <a class="btn ghost sm" href="#inicio"><i data-lucide="arrow-left" class="ic"></i>Inicio</a>
+    <h1 style="font-size:clamp(44px,7vw,104px);line-height:.9;margin-top:22px"><span class="serif">Arma</span><br><span class="bold">tu silla<span class="dot"></span></span></h1>
+    <p class="mut" style="max-width:46ch;font-size:17px;margin-top:16px">Toca lo que se te antoje, se va a tu cita. Al final escoges día y hora.</p>
+    <div class="fchips" id="fchips" role="tablist" aria-label="Filtrar servicios"></div>
+  </section>
+  <section class="wrap menu-g">
+    <div class="cards" id="cards"></div>
+    <aside class="cart" aria-label="Tu cita">
+      <div class="cart-in">
+        <div class="row between"><h2 style="font-size:24px;font-weight:500;margin:0">Tu cita</h2><span class="ill i-rugido" style="width:34px;height:34px;--c:var(--o)"></span></div>
+        <ul id="cartL" class="cart-l"></ul>
+        <p class="empty" id="cartE">Todavía nada. Empieza por un corte.</p>
+        <div class="cart-t"><span>Total</span><b id="cartT">$0</b></div>
+        <p class="small mut" id="cartM" style="margin:4px 0 16px">¿Vienes seguido? Con membresía te sale más barato.</p>
+        <button class="btn o" id="cartGo" style="width:100%" disabled>Escoger día y hora</button>
+      </div>
+    </aside>
+  </section>
+  <div class="cart-bar" id="cartBar" hidden><span><b id="cartBN">0</b> en tu cita · <b id="cartBT">$0</b></span><button class="btn sm" id="cartBGo">Apartar</button></div>
+</main>
+
+<main id="v-login" hidden>
+  <section class="auth">
+    <div class="auth-art">
+      <span class="ill i-script" style="width:120px;height:42px;--c:#EAE4DB"></span>
+      <h2><span class="serif">Tu silla,</span><br><span class="serif">tu hora,</span><br><span class="bold">tu nuca<span class="dot"></span></span></h2>
+      <p style="color:#A0958A;max-width:34ch;position:relative">Clientes: ve tu cita, muévela o úsala con tu membresía. Equipo: entra a la agenda que llega desde Amelia.</p>
+      <span class="ill i-tijeras2 deco" aria-hidden="true"></span>
+    </div>
+    <div class="auth-f">
+      <div class="card pad">
+        <div class="tabs" role="tablist" aria-label="Tipo de cuenta" style="margin-bottom:20px">
+          <button class="tab" role="tab" aria-selected="true" data-role="cliente">Soy cliente</button>
+          <button class="tab" role="tab" aria-selected="false" data-role="admin">Equipo Ruge</button>
+        </div>
+        <form id="loginForm" novalidate>
+          <h3 id="lgTitle" style="font-size:28px;font-weight:500">Hola de nuevo.</h3>
+          <p class="mut small" id="lgSub" style="margin:6px 0 18px">Entra para ver o mover tu cita.</p>
+          <div class="field"><label class="label" for="lg-mail">Correo</label><input class="input" id="lg-mail" type="email" autocomplete="email" placeholder="tu@correo.com"></div>
+          <div class="field"><label class="label" for="lg-pass">Contraseña</label><input class="input" id="lg-pass" type="password" autocomplete="current-password" placeholder="••••••••"><div class="err" id="lg-e" hidden>Escribe correo y contraseña.</div></div>
+          <button class="btn o block" id="lgBtn" type="submit"><span class="spin"></span><i data-lucide="log-in" class="ic"></i><span id="lgBtnT">Entrar</span></button>
+          <button class="btn ghost block" type="button" style="margin-top:8px" id="magic"><i data-lucide="mail"></i>Mándame un enlace mágico</button>
+        </form>
+        <hr style="border:0;border-top:1px solid var(--line);margin:18px 0">
+        <div class="demo">Demo: cualquier correo y contraseña funcionan. La pestaña decide si entras como cliente o como equipo.</div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<!-- ================= CLIENT ================= -->
+<main id="v-client" hidden>
+  <section class="wrap" style="padding-block:32px 64px">
+    <div class="row between" style="margin-bottom:20px">
+      <div><p class="mut">Tu cuenta</p><h2 style="font-size:clamp(40px,5vw,72px)"><span class="serif">Hola,</span> <span class="bold">Diego<span class="dot"></span></span></h2></div>
+      <div class="row"><span class="badge"><i class="d" style="color:var(--o)"></i>Miembro anual</span><button class="btn ghost sm" data-logout><i data-lucide="log-out"></i>Salir</button></div>
+    </div>
+    <nav class="subnav" aria-label="Tu cuenta">
+      <a href="#mi-cita"><i data-lucide="calendar"></i>Mi cita</a>
+      <a href="#mi-cita/reagendar"><i data-lucide="calendar-clock"></i>Reagendar</a>
+      <a href="#mi-cita/perfil"><i data-lucide="user"></i>Perfil</a>
+      <a href="#mi-cita/pagos"><i data-lucide="credit-card"></i>Métodos de pago</a>
+    </nav>
+    <div data-sec="cita">
+    <div class="cl-g">
+      <div class="appt">
+        <span class="ill i-rugido" aria-hidden="true"></span>
+        <div class="row between"><span class="badge" style="border-color:rgb(255 255 255/.5)" id="apStatus"><i class="d"></i>Confirmada</span><span class="small" style="opacity:.85">Folio AM-2214</span></div>
+        <div><p style="opacity:.9">Tu próxima silla</p><div class="when" id="apWhen">Vie 19 · 18:30</div></div>
+        <div class="kv"><div><small>Servicio</small><b>Corte y trim</b></div><div><small>Con</small><b>Beto</b></div><div><small>Pagas</small><b>Membresía</b></div></div>
+        <div class="row">
+          <button class="btn" id="moveBtn"><i data-lucide="calendar-clock"></i>Mover cita</button>
+          <button class="btn line" id="cancelBtn"><i data-lucide="x"></i>Cancelar</button>
+        </div>
+      </div>
+      <div class="grid">
+        <div class="card pad">
+          <div class="row between"><h3 style="font-size:22px;font-weight:500">Membresía · Corte y trim</h3><span class="ill i-rugido" style="width:36px;height:36px;--c:var(--ink)"></span></div>
+          <p class="mut small" style="margin:6px 0 14px">Este mes: 1 corte y 1 trim. Tu próxima cita ya usa el de diciembre.</p>
+          <div class="meter"><i style="width:75%"></i></div>
+          <div class="row between small" style="margin-top:8px"><span>9 de 12 meses usados</span><span class="mut">Renueva en marzo</span></div>
+        </div>
+        <div class="card pad">
+          <h3 style="font-size:22px;font-weight:500">Lo que ya te hicimos</h3>
+          <ul class="hist" id="hist"></ul>
+        </div>
+      </div>
+    </div>
+    </div>
+
+    <div data-sec="reagendar" hidden>
+      <div class="sec-g">
+        <div class="card pad">
+          <h3 style="font-size:26px;font-weight:500">¿Cuándo te queda mejor?</h3>
+          <p class="mut small" style="margin:4px 0 18px">Mismo servicio, otro momento. Puedes mover tu cita hasta 3 horas antes sin costo.</p>
+          <div class="field"><label class="label" for="rgBarber">Con quién</label><select class="input" id="rgBarber"><option>Beto</option><option>Sara</option><option>Iván</option><option>Quien esté libre</option></select></div>
+          <p class="label">Día</p><div class="days" id="rgDays"></div>
+          <p class="label" style="margin-top:14px">Hora</p><div class="slots" id="rgSlots"></div>
+          <p class="help">Las horas tachadas ya tienen dueño. En producción salen de Amelia.</p>
+          <div class="row" style="margin-top:18px"><button class="btn o" id="rgOk" disabled><span class="spin"></span><i data-lucide="check" class="ic"></i>Mover mi cita</button><a class="btn line" href="#mi-cita">Dejarla como está</a></div>
+        </div>
+        <div class="card pad">
+          <p class="mut small">Ahora mismo</p>
+          <p style="font:300 44px/1 var(--serif);text-transform:uppercase;margin:6px 0 4px" id="rgNow">Vie 19 · 18:30</p>
+          <p class="mut">Corte y trim · con Beto</p>
+          <div class="opt" style="margin-top:14px"><span>Pasa a</span><b id="rgNew" style="font-weight:500">Escoge día y hora</b></div>
+          <div class="opt"><span>Costo del cambio</span><b style="font-weight:500">$0</b></div>
+          <div class="opt"><span>Te avisamos por</span><b style="font-weight:500">WhatsApp y correo</b></div>
+        </div>
+      </div>
+    </div>
+
+    <div data-sec="perfil" hidden>
+      <div class="sec-g">
+        <form class="card pad" id="pfForm" novalidate>
+          <h3 style="font-size:26px;font-weight:500;margin-bottom:16px">Tus datos</h3>
+          <div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:0 14px">
+            <div class="field"><label class="label" for="pf-n">Nombre</label><input class="input" id="pf-n" value="Diego Paredes"></div>
+            <div class="field"><label class="label" for="pf-t">WhatsApp</label><input class="input" id="pf-t" inputmode="tel" value="81 1234 5678"></div>
+            <div class="field"><label class="label" for="pf-m">Correo</label><input class="input" id="pf-m" type="email" value="diego@correo.com"><div class="err" id="pf-m-e" hidden>A ese correo le falta algo.</div></div>
+            <div class="field"><label class="label" for="pf-b">Cumpleaños</label><input class="input" id="pf-b" type="date" value="1996-03-14"></div>
+            <div class="field"><label class="label" for="pf-br">Barbero de cabecera</label><select class="input" id="pf-br"><option>Beto</option><option>Sara</option><option>Iván</option><option>Me da igual</option></select></div>
+          </div>
+          <div class="field"><label class="label" for="pf-nt">Cómo te gusta</label><textarea class="input" id="pf-nt">Desvanecido bajo, arriba con textura. Barba con línea marcada, sin rasurar el cuello.</textarea><p class="help">Tu barbero lo lee antes de que te sientes.</p></div>
+          <button class="btn o" id="pfSave"><span class="spin"></span><i data-lucide="check" class="ic"></i>Guardar cambios</button>
+        </form>
+        <div class="grid" style="gap:14px">
+          <div class="card pad">
+            <h3 style="font-size:22px;font-weight:500">Avisos</h3>
+            <div class="opt"><span>Recordatorio 24 h antes por WhatsApp</span><label class="sw"><input type="checkbox" checked aria-label="Recordatorio por WhatsApp"><i></i></label></div>
+            <div class="opt"><span>Avisarme si se libera una hora antes</span><label class="sw"><input type="checkbox" checked aria-label="Avisar huecos libres"><i></i></label></div>
+            <div class="opt"><span>Promos y lanzamientos por correo</span><label class="sw"><input type="checkbox" aria-label="Promos por correo"><i></i></label></div>
+          </div>
+          <div class="card pad">
+            <h3 style="font-size:22px;font-weight:500">Seguridad</h3>
+            <div class="opt"><span>Contraseña</span><button class="btn line sm" type="button" data-soon>Cambiar</button></div>
+            <div class="opt"><span class="mut">Borrar mi cuenta</span><button class="btn ghost sm" type="button" data-soon>Solicitar</button></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div data-sec="pagos" hidden>
+      <div class="sec-g">
+        <div class="grid" style="gap:14px">
+          <div class="card pad">
+            <div class="row between"><h3 style="font-size:26px;font-weight:500">Tus tarjetas</h3><button class="btn line sm" id="addCardBtn"><i data-lucide="plus"></i>Agregar</button></div>
+            <div id="pmList" style="margin-top:16px"></div>
+            <form id="cardForm" hidden novalidate style="margin-top:16px;border-top:1px solid var(--line);padding-top:16px">
+              <p class="help" style="margin:0 0 12px">Vista previa. En producción este bloque es el campo seguro de Stripe o Mercado Pago: el número de tarjeta nunca pasa por nuestro servidor.</p>
+              <div class="field"><label class="label" for="cd-n">Número de tarjeta</label><input class="input" id="cd-n" inputmode="numeric" placeholder="4242 4242 4242 4242" autocomplete="cc-number"><div class="err" id="cd-n-e" hidden>Revisa el número, son 16 dígitos.</div></div>
+              <div class="grid" style="grid-template-columns:1fr 1fr;gap:0 12px">
+                <div class="field"><label class="label" for="cd-e">Vence</label><input class="input" id="cd-e" placeholder="MM/AA" autocomplete="cc-exp"></div>
+                <div class="field"><label class="label" for="cd-c">CVC</label><input class="input" id="cd-c" inputmode="numeric" placeholder="123" autocomplete="cc-csc"></div>
+              </div>
+              <div class="row"><button class="btn o" id="cdSave"><span class="spin"></span><i data-lucide="lock" class="ic"></i>Guardar tarjeta</button><button class="btn ghost" type="button" id="cdCancel">Cancelar</button></div>
+            </form>
+          </div>
+          <div class="card">
+            <div class="pad" style="padding-bottom:0"><h3 style="font-size:22px;font-weight:500">Pagos y recibos</h3></div>
+            <div class="scroll"><table class="stack"><thead><tr><th>Fecha</th><th>Concepto</th><th>Método</th><th>Monto</th><th aria-label="Recibo"></th></tr></thead><tbody id="payRows"></tbody></table></div>
+          </div>
+        </div>
+        <div class="card pad">
+          <h3 style="font-size:22px;font-weight:500">Otras formas de pagar</h3>
+          <p class="mut small" style="margin:4px 0 14px">Se activan cuando Ruge conecte su cuenta.</p>
+          <div class="opt"><span>Pago en efectivo en OXXO</span><span class="badge">Mercado Pago</span></div>
+          <div class="opt"><span>Meses sin intereses en membresía</span><span class="badge">Stripe o Mercado Pago</span></div>
+          <div class="opt"><span>Pagar en la silla</span><span class="badge" style="color:#1F9D5C;border-color:#1F9D5C">Siempre</span></div>
+          <div class="opt"><span>Factura</span><button class="btn line sm" type="button" data-soon>Agregar RFC</button></div>
+        </div>
+      </div>
+    </div>
+    <p class="small mut" style="margin-top:14px">Datos de ejemplo. En producción las citas se leen y escriben en Amelia, y los cobros pasan por Stripe o Mercado Pago.</p>
+  </section>
+</main>
+
+<!-- ================= ADMIN ================= -->
+<main id="v-admin" hidden>
+  <div class="adm">
+    <aside class="side" aria-label="Panel">
+      <div class="sh row" style="margin:4px 8px 14px;gap:10px"><span class="ill i-iso" style="width:34px;height:21px;--c:var(--o)"></span><b style="font-weight:500">Panel</b></div>
+      <a href="#admin"><i data-lucide="calendar-days"></i>Agenda</a>
+      <a href="#admin/servicios"><i data-lucide="scissors"></i>Servicios</a>
+      <a href="#admin" data-soon><i data-lucide="users"></i>Clientes</a>
+      <a href="#admin" data-soon><i data-lucide="ticket"></i>Membresías</a>
+      <a href="#admin" data-soon><i data-lucide="building-2"></i>Empresas</a>
+      <a href="#admin/integraciones"><i data-lucide="plug"></i>Integraciones</a>
+      <div class="sync-box"><div class="row" style="gap:6px"><span class="pulse"></span><b style="font-weight:500">Amelia conectada</b></div><p class="mut" style="margin-top:6px" id="syncTxt2">Última sincronización hace 2 min</p></div>
+    </aside>
+    <div class="adm-main" data-asec="agenda">
+      <div class="row between">
+        <div><p class="mut small" id="todayTxt">Hoy</p><h2><span class="serif">Agenda</span> <span class="bold">de hoy<span class="dot"></span></span></h2></div>
+        <div class="row">
+          <span class="badge"><i data-lucide="refresh-cw"></i><span id="syncTxt">Amelia · hace 2 min</span></span>
+          <button class="btn line sm" id="syncBtn"><span class="spin"></span><i data-lucide="refresh-cw" class="ic"></i>Sincronizar</button>
+          <button class="btn o sm" data-book><i data-lucide="plus"></i>Nueva cita</button>
+          <button class="btn ghost sm" data-logout aria-label="Salir"><i data-lucide="log-out"></i></button>
+        </div>
+      </div>
+      <div class="kpis" id="kpis"></div>
+      <div class="card">
+        <div class="pad bar" style="border-bottom:1px solid var(--line)">
+          <div class="search"><i data-lucide="search"></i><input class="input" id="q" placeholder="Buscar cliente o servicio" aria-label="Buscar"></div>
+          <select class="input" id="fBarber" aria-label="Barbero"><option value="">Todos los barberos</option><option>Beto</option><option>Sara</option><option>Iván</option></select>
+          <div class="tabs" role="tablist" aria-label="Estado" id="fStatus">
+            <button class="tab" role="tab" aria-selected="true" data-s="">Todas</button>
+            <button class="tab" role="tab" aria-selected="false" data-s="pending">Pendientes</button>
+            <button class="tab" role="tab" aria-selected="false" data-s="approved">Confirmadas</button>
+          </div>
+        </div>
+        <div class="scroll">
+          <table class="stack"><thead><tr><th>Hora</th><th>Cliente</th><th>Servicio</th><th>Barbero</th><th>Pago</th><th>Estado</th><th aria-label="Acciones"></th></tr></thead><tbody id="rows"></tbody></table>
+        </div>
+        <div class="empty" id="empty" hidden>Nada con ese filtro. Prueba otro nombre o estado.</div>
+      </div>
+      <p class="small mut">Datos de ejemplo. Cada fila es una cita de Amelia.</p>
+      <div class="adm-g" style="grid-template-columns:1fr">
+        <div class="card pad">
+          <h3 style="font-size:22px;font-weight:500">Ocupación por silla</h3>
+          <p class="mut small" style="margin:4px 0 18px">Horas reservadas sobre 8 horas abiertas hoy</p>
+          <div class="bars" id="bars"></div>
+        </div>
+      </div>
+    </div>
+    <div class="adm-main" data-asec="servicios" hidden>
+      <div class="row between">
+        <div><p class="mut small">Lo que ve el cliente en la web y en la reserva</p><h2><span class="serif">Servicios</span> <span class="bold">y precios<span class="dot"></span></span></h2></div>
+        <div class="row"><button class="btn o sm" id="newSvc"><i data-lucide="plus"></i>Nuevo servicio</button><button class="btn ghost sm" data-logout aria-label="Salir"><i data-lucide="log-out"></i></button></div>
+      </div>
+      <div class="card">
+        <div class="scroll"><table class="stack"><thead><tr><th>Foto</th><th>Servicio</th><th>Categoría</th><th>Precio</th><th>Duración</th><th>En la web</th><th aria-label="Acciones"></th></tr></thead><tbody id="svRows"></tbody></table></div>
+      </div>
+      <p class="small mut">Al guardar, el servicio se crea o actualiza también en Amelia para que tenga horarios y barberos. Los cambios se ven al instante en el home y en Arma tu silla.</p>
+    </div>
+    <div class="adm-main" data-asec="integraciones" hidden>
+      <div class="row between">
+        <div><p class="mut small">Llaves, conexiones y sincronización</p><h2><span class="serif">Integra</span><span class="bold">ciones<span class="dot"></span></span></h2></div>
+        <button class="btn ghost sm" data-logout aria-label="Salir"><i data-lucide="log-out"></i></button>
+      </div>
+      <div class="sec-g">
+        <div class="grid" style="gap:14px">
+          <form class="card pad" id="amForm" novalidate>
+            <div class="row between"><h3 style="font-size:22px;font-weight:500">Amelia · API</h3><span class="badge" id="amState" style="color:#1F9D5C;border-color:#1F9D5C"><i class="d"></i>Conectada</span></div>
+            <p class="mut small" style="margin:4px 0 16px">Necesita Amelia con licencia Elite. La llave se guarda en el servidor de WordPress, nunca en el navegador.</p>
+            <div class="field"><label class="label" for="am-u">URL del sitio WordPress</label><input class="input" id="am-u" value="https://rugestudio.com"><div class="err" id="am-u-e" hidden>Debe empezar con https://</div></div>
+            <div class="field"><label class="label" for="am-k">API key de Amelia</label>
+              <div class="row" style="flex-wrap:nowrap"><input class="input" id="am-k" type="password" value="am_live_9f2c51e0b7a4"><button class="btn line sm" type="button" id="amShow" aria-label="Mostrar llave"><i data-lucide="eye"></i></button></div>
+              <p class="help">Amelia, Ajustes, API. Se genera ahí.</p></div>
+            <div class="field"><label class="label" for="am-s">Sincronizar</label><select class="input" id="am-s"><option>Cada 5 minutos</option><option>Cada 15 minutos</option><option>Solo con webhooks</option><option>Manual</option></select></div>
+            <div class="opt"><span>Recibir webhooks de Amelia (cita nueva, movida, cancelada)</span><label class="sw"><input type="checkbox" checked aria-label="Webhooks"><i></i></label></div>
+            <div class="field" style="margin-top:8px"><label class="label" for="am-w">URL de webhook para pegar en Amelia</label>
+              <div class="row" style="flex-wrap:nowrap"><input class="input" id="am-w" readonly value="https://rugestudio.com/wp-json/ruge/v1/amelia-hook"><button class="btn line sm" type="button" id="amCopyW" aria-label="Copiar URL"><i data-lucide="copy"></i></button></div></div>
+            <div class="row"><button class="btn line" type="button" id="amTest"><span class="spin"></span><i data-lucide="plug-zap" class="ic"></i>Probar conexión</button><button class="btn o" id="amSave"><span class="spin"></span><i data-lucide="check" class="ic"></i>Guardar</button></div>
+            <div id="amRes" hidden><div class="kv2"><div><small>Respuesta</small><b>200 OK</b></div><div><small>Citas hoy</small><b>9</b></div><div><small>Barberos</small><b>3</b></div></div></div>
+          </form>
+          <div class="card pad">
+            <h3 style="font-size:22px;font-weight:500">Servicios en Amelia</h3>
+            <p class="mut small" style="margin:4px 0 10px">Cada servicio de la web apunta a un ID de Amelia.</p>
+            <div id="mapRows"></div>
+          </div>
+        <div class="card pad">
+          <div class="row between"><h3 style="font-size:22px;font-weight:500">Cómo se conecta Amelia</h3><span class="badge">WordPress</span></div>
+          <p class="mut small" style="margin:4px 0 14px">Amelia sigue siendo la fuente de la verdad: reservas, barberos y horarios viven ahí. Este panel los lee y los cambia.</p>
+          <div class="grid" style="gap:10px">
+            <div class="route rec"><div class="row between"><b style="font-weight:500">A · API de Amelia</b><span class="badge" style="color:var(--o);border-color:var(--o)">Recomendada</span></div><p class="small">El frontend en React habla con un endpoint propio en WordPress que llama a la API con la llave guardada en el servidor. Requiere licencia Elite.</p></div>
+            <div class="route"><b style="font-weight:500">B · Embeds de Amelia</b><p class="small">Más rápido de lanzar: reserva y panel del cliente con los shortcodes de Amelia en páginas WordPress, con estilos de Ruge. Menos control de diseño.</p></div>
+          </div>
+          <div class="code-w" style="margin-top:14px">
+            <button class="btn sm" id="copyCode"><i data-lucide="copy"></i>Copiar</button>
+<pre class="code" id="codeTxt">GET  /wp-admin/admin-ajax.php?action=wpamelia_api
+     &amp;call=/api/v1/appointments&amp;dates=2026-12-15,2026-12-15
+     Header: Amelia: &lt;API_KEY&gt;
+
+POST &amp;call=/api/v1/appointments/{id}
+     { "bookingStart": "2026-12-19 18:30" }   // mover cita
+
+POST &amp;call=/api/v1/appointments/status/{id}
+     { "status": "approved" | "pending" | "canceled"
+                 | "rejected" | "no-show" }</pre>
+          </div>
+          <p class="small mut" style="margin-top:10px">La llave nunca va en el navegador. Fuente: <a href="https://wpamelia.com/amelia-api-appointments/">documentación de la API de Amelia</a>.</p>
+        </div>
+        </div>
+        <div class="grid" style="gap:14px">
+          <div class="card pad">
+            <h3 style="font-size:22px;font-weight:500">Pagos</h3>
+            <p class="mut small" style="margin:4px 0 14px">Conecta uno o los dos. Los cobros de membresía, servicios y empresas pasan por aquí.</p>
+            <div class="prov"><span class="brand" style="background:#635BFF">stripe</span><div><b style="font-weight:500">Stripe</b><p class="small mut" style="margin:2px 0 0">Tarjetas, Apple Pay, Google Pay, MSI</p></div><button class="btn line sm" data-conn="Stripe">Conectar</button></div>
+            <div class="prov"><span class="brand" style="background:#00B1EA">MP</span><div><b style="font-weight:500">Mercado Pago</b><p class="small mut" style="margin:2px 0 0">Tarjetas, OXXO, saldo Mercado Pago</p></div><button class="btn line sm" data-conn="Mercado Pago">Conectar</button></div>
+            <div class="field" style="margin-top:16px"><label class="label" for="pp-d">Procesador por defecto</label><select class="input" id="pp-d"><option>El primero que conectes</option><option>Stripe</option><option>Mercado Pago</option></select></div>
+            <div class="opt"><span>Cobrar anticipo al apartar</span><label class="sw"><input type="checkbox" aria-label="Cobrar anticipo"><i></i></label></div>
+            <div class="opt"><span>Permitir pagar en la silla</span><label class="sw"><input type="checkbox" checked aria-label="Pagar en la silla"><i></i></label></div>
+          </div>
+          <div class="card pad">
+            <div class="row between"><h3 style="font-size:22px;font-weight:500">Registro</h3><span class="small mut">últimas 24 h</span></div>
+            <ul class="log" style="margin-top:10px">
+              <li><span class="mut">17:58</span><i class="d"></i><span>Sync de citas: 9 leídas, 0 errores</span></li>
+              <li><span class="mut">17:41</span><i class="d"></i><span>Webhook: cita #2209 movida a 18:30</span></li>
+              <li><span class="mut">16:02</span><i class="d"></i><span>Servicio "Corte y limpieza facial" creado en Amelia</span></li>
+              <li><span class="mut">11:15</span><i class="d w"></i><span>Webhook rechazado: firma inválida (reintentado)</span></li>
+              <li><span class="mut">09:00</span><i class="d"></i><span>Sync diaria de barberos y horarios</span></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</main>
+
+<!-- ================= DIALOGS ================= -->
+<dialog id="dlgBook" aria-labelledby="bkTitle">
+  <form method="dialog">
+    <div class="dlg-h">
+      <div><h3 id="bkTitle" style="font-size:26px;font-weight:500">Aparta tu silla</h3><p class="mut small" id="bkSub">Escoge qué, cuándo y listo.</p></div>
+      <button class="icon-btn" value="cancel" formnovalidate aria-label="Cerrar"><i data-lucide="x"></i></button>
+    </div>
+    <div class="dlg-b">
+      <div class="field" id="bkSvcF"><label class="label" for="bkSvc">Servicio</label><select class="input" id="bkSvc" style="width:100%"></select></div>
+      <p class="label">Día</p>
+      <div class="days" id="bkDays"></div>
+      <p class="label" style="margin-top:14px">Hora</p>
+      <div class="slots" id="bkSlots"></div>
+      <p class="help">Las horas tachadas ya tienen dueño. En producción salen de Amelia.</p>
+    </div>
+    <div class="dlg-f">
+      <button class="btn line" value="cancel" formnovalidate>Ahora no</button>
+      <button class="btn o" id="bkOk" type="button" disabled><span class="spin"></span><i data-lucide="check" class="ic"></i><span id="bkOkT">Apartar</span></button>
+    </div>
+  </form>
+</dialog>
+
+<dialog id="dlgSvc" aria-labelledby="svTitle">
+  <form method="dialog" id="svForm" novalidate>
+    <div class="dlg-h">
+      <div><h3 id="svTitle" style="font-size:26px;font-weight:500">Nuevo servicio</h3><p class="mut small">Nombre, precio y una foto que antoje.</p></div>
+      <button class="icon-btn" value="cancel" formnovalidate aria-label="Cerrar"><i data-lucide="x"></i></button>
+    </div>
+    <div class="dlg-b">
+      <label class="drop" id="svDrop" for="sv-f"><input type="file" id="sv-f" accept="image/*"><i data-lucide="image-plus"></i><span>Sube o arrastra la foto<br><small>JPG o PNG, vertical se ve mejor</small></span><img id="svPrev" alt="" hidden></label>
+      <div class="field" style="margin-top:14px"><label class="label" for="sv-n">Nombre</label><input class="input" id="sv-n" placeholder="Ej. Corte y masaje capilar"><div class="err" id="sv-n-e" hidden>Ponle nombre.</div></div>
+      <div class="grid" style="grid-template-columns:repeat(3,minmax(0,1fr));gap:0 12px">
+        <div class="field"><label class="label" for="sv-g">Categoría</label><select class="input" id="sv-g"><option>Cabello</option><option>Barba</option><option>Cuidado facial</option></select></div>
+        <div class="field"><label class="label" for="sv-p">Precio MXN</label><input class="input" id="sv-p" inputmode="numeric" placeholder="350"><div class="err" id="sv-p-e" hidden>Solo números.</div></div>
+        <div class="field"><label class="label" for="sv-d">Duración</label><select class="input" id="sv-d"><option value="30">30 min</option><option value="45" selected>45 min</option><option value="60">60 min</option><option value="75">75 min</option><option value="90">90 min</option></select></div>
+      </div>
+      <div class="field"><label class="label" for="sv-s">Cómo se siente</label><textarea class="input" id="sv-s" placeholder="Una línea sensorial, no una ficha técnica."></textarea></div>
+      <div class="opt" style="padding-top:4px"><span>Mostrar en la web</span><label class="sw"><input type="checkbox" id="sv-on" checked aria-label="Mostrar en la web"><i></i></label></div>
+      <div class="opt"><span>Marcar como nuevo</span><label class="sw"><input type="checkbox" id="sv-nw" aria-label="Marcar como nuevo"><i></i></label></div>
+    </div>
+    <div class="dlg-f">
+      <button class="btn line" value="cancel" formnovalidate>Cancelar</button>
+      <button class="btn o" id="svOk" type="button"><span class="spin"></span><i data-lucide="check" class="ic"></i><span id="svOkT">Crear servicio</span></button>
+    </div>
+  </form>
+</dialog>
+
+<dialog id="dlgCancel" aria-labelledby="cnTitle">
+  <div class="dlg-h"><div><h3 id="cnTitle" style="font-size:26px;font-weight:500">¿Soltamos tu silla?</h3><p class="mut small">Tu corte anual regresa a tu pase para usarlo otro día.</p></div></div>
+  <div class="dlg-f" style="margin-top:16px">
+    <button class="btn line" id="cnNo">Mejor no</button>
+    <button class="btn danger" id="cnYes"><span class="spin"></span><i data-lucide="x" class="ic"></i>Sí, cancelar</button>
+  </div>
+</dialog>
+
+<div class="toast" id="toast" role="status" aria-live="polite"><span id="toastT"></span></div>
+
+<script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
+<script>
+{
+const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+const icons=()=>{try{lucide.createIcons()}catch(e){}};
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const wait=ms=>new Promise(r=>setTimeout(r,ms));
+let tt;const toast=t=>{$('#toastT').textContent=t;$('#toast').classList.add('show');clearTimeout(tt);tt=setTimeout(()=>$('#toast').classList.remove('show'),2600)};
+const load=async(b,ms=900)=>{b.classList.add('loading');b.disabled=true;await wait(ms);b.classList.remove('loading');b.disabled=false};
+
+/* strip */
+const words=[['Navaja tibia','navaja'],['Peine que no jala','peine'],['Rayas con intención','rayas'],['Tijeras que suenan a lunes','tijeras'],['Self care sin pena','guante'],['Un rugido por la nuca','rugido']];
+const pic=s=>s.src||`a/${s.ph}.jpg`;
+const half=words.map(w=>`<span><i class="ill i-${w[1]}"></i>${w[0]}</span>`).join('');
+$('#strip').innerHTML=half+half;
+
+/* services */
+const svcs=[
+  {g:'Cabello',n:'Corte de cabello',min:45,aid:101,ph:'s-corte',say:'Corto a los lados, largo arriba, flow abajo. Te lo explicamos con las manos, no con fotos.',p:350,ill:'tijeras'},
+  {g:'Cabello',n:'Corte y trim',min:60,aid:102,ph:'s-trim',say:'El corte, más la barba en línea. Mandíbula con borde.',p:520,ill:'peine'},
+  {g:'Cabello',n:'Corte y ritual de barba',min:75,aid:103,ph:'s-ritual',say:'Toalla caliente, navaja fría. Sales oliendo a lunes nuevo aunque sea viernes.',p:600,ill:'navaja'},
+  {g:'Cabello',n:'De largo a corto',min:60,aid:104,ph:'s-largo',say:'Años de melena fuera en una sentada. Te ves y no te reconoces, en bueno.',p:560,ill:'rugido'},
+  {g:'Barba',n:'Trim de barba',min:30,aid:105,ph:'s-barba',say:'Contorno, volumen y la línea del cuello en su lugar.',p:270,ill:'rayas'},
+  {g:'Barba',n:'Ritual de toalla caliente',min:30,aid:106,ph:'s-toalla',say:'Vapor, calma y diez minutos sin celular.',p:350,ill:'guante'},
+  {g:'Cuidado facial',n:'Corte y mascarilla de carbón',min:60,aid:107,ph:'s-carbon',say:'Carbón activado que jala lo que la ciudad te dejó en la cara.',p:500,ill:'tijeras2',nw:1},
+  {g:'Cuidado facial',n:'Corte y limpieza facial',min:75,aid:108,ph:'s-limpieza',say:'Corte completo y una cara que respira otra vez.',p:800,ill:'rugido',nw:1}
+];
+const renderSvcs=()=>{$('#svcs').innerHTML=svcs.map((s,i)=>s.off?'':`${svcs.findIndex(x=>!x.off&&x.g===s.g)===i?`<p class="svc-g">${s.g}</p>`:''}<div class="svc" role="button" tabindex="0" data-book data-svc="${i}" aria-label="Apartar ${s.n}">
+  <img class="peek" src="${pic(s)}" alt="" aria-hidden="true" loading="lazy">
+  <h3 class="serif" style="position:relative">${s.n}${s.nw?' <sup class="new">nuevo</sup>':''}</h3><p class="say">${s.say}</p>
+  <div class="meta"><small class="pr">$${s.p}</small><span class="go"><i data-lucide="arrow-right"></i></span></div></div>`).join('');icons()};
+renderSvcs();
+$('#svcs').addEventListener('keydown',e=>{if((e.key==='Enter'||e.key===' ')&&e.target.matches('.svc')){e.preventDefault();e.target.click()}});
+
+
+/* menu + cart */
+let cart=[],flt='Todo';
+const money=n=>'$'+n.toLocaleString('es-MX');
+let groups=[];
+const renderMenu=()=>{groups=['Todo',...new Set(svcs.filter(s=>!s.off).map(s=>s.g))];
+  $('#fchips').innerHTML=groups.map(g=>`<button type="button" class="chip" role="tab" aria-selected="${g===flt}" aria-pressed="${g===flt}" data-f="${g}">${g}</button>`).join('');
+  $('#cards').innerHTML=svcs.map((s,i)=>s.off||(flt!=='Todo'&&s.g!==flt)?'':`<button type="button" class="mcard" data-add="${i}" aria-pressed="${cart.includes(i)}">
+    <span class="pic"><img src="${pic(s)}" alt="" loading="lazy"></span><span class="ck"><i data-lucide="check"></i></span>
+    <span class="bd"><span class="g">${s.g}${s.nw?' · nuevo':''}</span><h3>${s.n}</h3><p class="say">${s.say}</p>
+    <span class="ft"><span class="pr">${money(s.p)}</span><span class="add">${cart.includes(i)?'En tu cita':'<i data-lucide="plus" class="ic"></i>Agregar'}</span></span></span></button>`).join('');
+  const tot=cart.reduce((t,i)=>t+svcs[i].p,0);
+  $('#cartL').innerHTML=cart.map(i=>`<li><span>${svcs[i].n}</span><span>${money(svcs[i].p)}</span><button type="button" class="x" data-rm="${i}" aria-label="Quitar ${svcs[i].n}"><i data-lucide="x"></i></button></li>`).join('');
+  $('#cartE').hidden=cart.length>0;$('#cartT').textContent=money(tot);$('#cartGo').disabled=!cart.length;
+  $('#cartBar').hidden=!cart.length;$('#cartBN').textContent=cart.length;$('#cartBT').textContent=money(tot);
+  icons()};
+$('#v-menu').addEventListener('click',e=>{
+  const f=e.target.closest('[data-f]');if(f){flt=f.dataset.f;renderMenu();return}
+  const a=e.target.closest('[data-add]');if(a){const i=+a.dataset.add;cart=cart.includes(i)?cart.filter(x=>x!==i):[...cart,i];renderMenu();if(cart.includes(i))toast(svcs[i].n+' va a tu cita');return}
+  const rm=e.target.closest('[data-rm]');if(rm){cart=cart.filter(x=>x!==+rm.dataset.rm);renderMenu()}});
+const goCart=()=>{if(cart.length)openBook('cart')};
+$('#cartGo').addEventListener('click',goCart);$('#cartBGo').addEventListener('click',goCart);
+renderMenu();
+
+/* booking */
+const slotsBase=['11:00','11:45','12:30','13:15','14:00','16:00','16:45','17:30','18:15','18:30','19:15','20:00'];
+const dayList=()=>{const out=[],d=new Date();for(let i=0;i<6;i++)out.push(new Date(d.getFullYear(),d.getMonth(),d.getDate()+i));return out};
+const cap=s=>s.charAt(0).toUpperCase()+s.slice(1);
+const fmtDay=d=>cap(d.toLocaleDateString('es-MX',{weekday:'short'}).replace('.',''));
+let bk={svc:0,day:0,slot:null,mode:'new'};
+const renderOpts=()=>{$('#bkSvc').innerHTML=svcs.map((s,i)=>s.off?'':`<option value="${i}">${s.n} · $${s.p}</option>`).join('')};renderOpts();
+const renderDays=()=>{$('#bkDays').innerHTML=dayList().map((d,i)=>`<button type="button" class="chip" aria-pressed="${i===bk.day}" data-day="${i}">${i===0?'Hoy':fmtDay(d)}<b>${d.getDate()}</b></button>`).join('')};
+const renderSlots=()=>{const taken=new Set(slotsBase.filter((_,i)=>(i*7+bk.day*3)%5===0));
+  $('#bkSlots').innerHTML=slotsBase.map(t=>`<button type="button" class="slot" ${taken.has(t)?'disabled':''} aria-pressed="${t===bk.slot}" data-slot="${t}">${t}</button>`).join('');$('#bkOk').disabled=!bk.slot};
+const openBook=(mode='new',svc=0)=>{bk={svc,day:0,slot:null,mode};$('#bkSvc').value=svc;
+  $('#bkTitle').textContent=mode==='move'?'Mueve tu silla':'Aparta tu silla';
+  $('#bkSub').textContent=mode==='move'?'Mismo servicio, otro momento.':'Escoge qué, cuándo y listo.';
+  $('#bkOkT').textContent=mode==='move'?'Mover aquí':'Apartar';$('#bkSvcF').hidden=mode!=='new';
+  if(mode==='cart'){$('#bkSub').textContent=cart.map(i=>svcs[i].n).join(' + ')+' · '+money(cart.reduce((t,i)=>t+svcs[i].p,0))}
+  renderDays();renderSlots();$('#dlgBook').showModal();icons()};
+$('#bkSvc').addEventListener('change',e=>bk.svc=+e.target.value);
+$('#bkOk').addEventListener('click',async()=>{await load($('#bkOk'),1000);const d=dayList()[bk.day];const label=`${bk.day===0?'Hoy':fmtDay(d)} ${d.getDate()} · ${bk.slot}`;$('#dlgBook').close();
+  if(bk.mode==='move'){$('#apWhen').textContent=label;toast('Listo, tu silla se movió a '+label)}else if(bk.mode==='cart'){toast(`Listo: ${cart.length} servicio${cart.length>1?'s':''} el ${label}`);cart=[];renderMenu()}else toast(`${svcs[bk.svc].n} apartado: ${label}`)});
+
+/* companies */
+const drawHeads=()=>{const n=+$('#bz-n').value;$('#bz-nv').textContent=n;$('#heads').innerHTML=Array.from({length:20},(_,i)=>`<i class="${i<n/5?'':'off'}"></i>`).join('')};
+$('#bz-n').addEventListener('input',drawHeads);drawHeads();
+$('#bizForm').addEventListener('submit',async e=>{e.preventDefault();let ok=true;
+  for(const id of ['bz-co','bz-name','bz-mail']){const el=$('#'+id);const bad=!el.value.trim()||(el.type==='email'&&!/^\S+@\S+\.\S+$/.test(el.value));el.setAttribute('aria-invalid',bad);if(bad)ok=false}
+  $('#bz-mail-e').hidden=$('#bz-mail').getAttribute('aria-invalid')!=='true';if(!ok){toast('Faltan datos para cotizar');return}
+  await load($('#bzBtn'),1200);$('#bizOkN').textContent=$('#bz-n').value;$('#bizForm').hidden=true;$('#bizOk').hidden=false});
+$('#bizAgain').addEventListener('click',()=>{$('#bizForm').reset();drawHeads();$('#bizForm').hidden=false;$('#bizOk').hidden=true});
+
+/* login */
+let role='cliente';
+$$('[data-role]').forEach(t=>t.addEventListener('click',()=>{role=t.dataset.role;$$('[data-role]').forEach(x=>x.setAttribute('aria-selected',x===t));
+  $('#lgTitle').textContent=role==='admin'?'A la agenda.':'Hola de nuevo.';$('#lgSub').textContent=role==='admin'?'Entra con tu usuario de WordPress / Amelia.':'Entra para ver o mover tu cita.';$('#magic').hidden=role==='admin'}));
+$('#loginForm').addEventListener('submit',async e=>{e.preventDefault();const m=$('#lg-mail'),p=$('#lg-pass'),bad=!m.value.trim()||!p.value.trim();
+  m.setAttribute('aria-invalid',!m.value.trim());p.setAttribute('aria-invalid',!p.value.trim());$('#lg-e').hidden=!bad;if(bad)return;
+  $('#lgBtnT').textContent='Entrando';await load($('#lgBtn'),900);$('#lgBtnT').textContent='Entrar';location.hash=role==='admin'?'admin':'mi-cita'});
+$('#magic').addEventListener('click',()=>toast('Demo: te llegaría un enlace al correo'));
+
+/* client */
+$('#hist').innerHTML=[['Corte de cabello','Sara','hace 6 semanas'],['Trim de barba','Beto','hace 3 meses'],['Corte y trim','Iván','hace 5 meses']].map(h=>`<li><span><b style="font-weight:500">${h[0]}</b> <span class="mut">con ${h[1]}</span></span><span class="mut small">${h[2]}</span></li>`).join('');
+$('#moveBtn').addEventListener('click',()=>{location.hash='mi-cita/reagendar'});
+$('#cancelBtn').addEventListener('click',()=>$('#dlgCancel').showModal());
+$('#cnNo').addEventListener('click',()=>$('#dlgCancel').close());
+$('#cnYes').addEventListener('click',async()=>{await load($('#cnYes'),900);$('#dlgCancel').close();$('#apStatus').innerHTML='<i class="d"></i>Cancelada';$('#apWhen').textContent='Sin silla';
+  $('#moveBtn').innerHTML='<i data-lucide="calendar-plus"></i>Apartar otra';$('#cancelBtn').disabled=true;icons();toast('Cita cancelada. Tu corte anual sigue disponible')});
+
+/* admin */
+const ST={approved:'Confirmada',pending:'Pendiente',canceled:'Cancelada',rejected:'Rechazada','no-show':'No llegó'};
+let appts=[
+  {id:2201,t:'11:00',c:'Andrés Molina',s:'Corte de cabello',b:'Beto',pay:'Membresía',st:'approved'},
+  {id:2202,t:'11:45',c:'Lucía Ferrer',s:'Corte y trim',b:'Sara',pay:'Tarjeta',st:'approved'},
+  {id:2203,t:'12:30',c:'Óscar Rivas',s:'Corte y ritual de barba',b:'Iván',pay:'Empresa · Nodo Studio',st:'pending'},
+  {id:2204,t:'13:15',c:'Marco Téllez',s:'Trim de barba',b:'Beto',pay:'Efectivo',st:'no-show'},
+  {id:2205,t:'14:00',c:'Pablo Ortega',s:'Corte y limpieza facial',b:'Sara',pay:'Empresa · Nodo Studio',st:'approved'},
+  {id:2206,t:'16:00',c:'Emilio Cano',s:'Corte de cabello',b:'Iván',pay:'Tarjeta',st:'pending'},
+  {id:2207,t:'16:45',c:'Renata Gil',s:'Corte y ritual de barba',b:'Beto',pay:'Membresía',st:'approved'},
+  {id:2208,t:'17:30',c:'Hugo Salas',s:'Corte de cabello',b:'Sara',pay:'Tarjeta',st:'canceled'},
+  {id:2209,t:'18:30',c:'Diego Paredes',s:'Corte de cabello',b:'Beto',pay:'Membresía',st:'approved'}
+];
+let F={q:'',b:'',s:''};
+const kpis=()=>{const live=appts.filter(a=>a.st!=='canceled'&&a.st!=='rejected');
+  const k=[['Citas hoy',live.length,`de ${appts.length} en Amelia`,'hot'],['Por confirmar',appts.filter(a=>a.st==='pending').length,'necesitan tu OK',''],['Con membresía',appts.filter(a=>a.pay==='Membresía').length,'cortes anuales usados',''],['De empresas',appts.filter(a=>a.pay.startsWith('Empresa')).length,'precio preferente','']];
+  $('#kpis').innerHTML=k.map(x=>`<div class="card pad kpi ${x[3]}"><span class="small mut">${x[0]}</span><b>${x[1]}</b><div class="d mut">${x[2]}</div></div>`).join('')};
+const rows=()=>{const q=F.q.toLowerCase();const list=appts.filter(a=>(!F.b||a.b===F.b)&&(!F.s||a.st===F.s)&&(!q||(a.c+' '+a.s).toLowerCase().includes(q)));
+  $('#empty').hidden=list.length>0;
+  $('#rows').innerHTML=list.map(a=>`<tr><td><b style="font-weight:500">${esc(a.t)}</b></td>
+    <td><div class="who"><span class="av">${esc(a.c.split(' ').map(w=>w[0]).join('').slice(0,2))}</span>${esc(a.c)}</div></td>
+    <td>${esc(a.s)}</td><td>${esc(a.b)}</td><td class="small">${esc(a.pay)}</td>
+    <td><span class="badge b-${a.st}"><i class="d"></i>${ST[a.st]}</span></td>
+    <td class="td-act"><button class="icon-btn" aria-label="Acciones de ${esc(a.c)}" aria-haspopup="menu" data-menu="${a.id}"><i data-lucide="ellipsis"></i></button></td></tr>`).join('');icons()};
+const bars=()=>{const by={};appts.filter(a=>a.st!=='canceled').forEach(a=>{by[a.b]=(by[a.b]||0)+.75});
+  const arr=Object.entries(by).map(([b,h])=>[b,Math.round(h/8*100)]).sort((x,y)=>y[1]-x[1]);
+  $('#bars').innerHTML=arr.map((r,i)=>`<div class="bar-r ${i===0?'top':''}"><span>${r[0]}</span><div class="bar-t"><i style="width:${r[1]}%"></i></div><b style="font-weight:500">${r[1]}%</b></div>`).join('')};
+const admin=()=>{kpis();rows();bars()};
+$('#q').addEventListener('input',e=>{F.q=e.target.value;rows()});
+$('#fBarber').addEventListener('change',e=>{F.b=e.target.value;rows()});
+$$('#fStatus .tab').forEach(t=>t.addEventListener('click',()=>{F.s=t.dataset.s;$$('#fStatus .tab').forEach(x=>x.setAttribute('aria-selected',x===t));rows()}));
+let openMenu=null;const closeMenu=()=>{openMenu?.remove();openMenu=null};
+
+document.addEventListener('click',e=>{
+  const mb=e.target.closest('[data-menu]');
+  if(mb){e.stopPropagation();const was=openMenu?.dataset.for===mb.dataset.menu;closeMenu();if(was)return;
+    const a=appts.find(x=>x.id==mb.dataset.menu);const m=document.createElement('div');m.className='menu';m.setAttribute('role','menu');m.dataset.for=a.id;
+    m.innerHTML=`<button role="menuitem" data-act="approved" ${a.st==='approved'?'disabled':''}><i data-lucide="check"></i>Confirmar</button>
+      <button role="menuitem" data-act="move"><i data-lucide="calendar-clock"></i>Reagendar</button>
+      <button role="menuitem" data-act="no-show" ${a.st==='no-show'?'disabled':''}><i data-lucide="user-x"></i>Marcar no llegó</button>
+      <button role="menuitem" class="danger" data-act="canceled" ${a.st==='canceled'?'disabled':''}><i data-lucide="x"></i>Cancelar</button>`;
+    mb.parentElement.appendChild(m);openMenu=m;icons();m.querySelector('button:not(:disabled)')?.focus();return}
+  const act=e.target.closest('[data-act]');
+  if(act&&openMenu){const a=appts.find(x=>x.id==openMenu.dataset.for);const v=act.dataset.act;closeMenu();
+    if(v==='move'){openBook('move',Math.max(0,svcs.findIndex(s=>s.n===a.s)));return}
+    a.st=v;admin();toast(`${a.c}: ${ST[v].toLowerCase()} (se envía a Amelia)`);return}
+  if(openMenu&&!e.target.closest('.menu'))closeMenu();
+  const b=e.target.closest('[data-book]');if(b){e.preventDefault();openBook('new',+(b.dataset.svc||0))}
+  const d=e.target.closest('[data-day]');if(d){bk.day=+d.dataset.day;bk.slot=null;renderDays();renderSlots()}
+  const s=e.target.closest('[data-slot]');if(s&&!s.disabled){bk.slot=s.dataset.slot;renderSlots()}
+  if(e.target.closest('[data-join]')){location.hash='entrar';toast('Crea tu cuenta para activar tu pase anual')}
+  if(e.target.closest('[data-logout]')){location.hash='inicio';toast('Sesión cerrada')}
+  if(e.target.closest('[data-soon]')){toast('Sección pendiente en este diseño')}
+});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')closeMenu()});
+$('#syncBtn').addEventListener('click',async()=>{await load($('#syncBtn'),1300);$('#syncTxt').textContent='Amelia · hace unos segundos';$('#syncTxt2').textContent='Última sincronización hace unos segundos';toast('Agenda al día con Amelia')});
+$('#copyCode').addEventListener('click',async()=>{try{await navigator.clipboard.writeText($('#codeTxt').textContent);toast('Copiado')}catch(e){toast('No se pudo copiar aquí')}});
+$('#todayTxt').textContent=cap(new Date().toLocaleDateString('es-MX',{weekday:'long',day:'numeric',month:'long'}));
+admin();
+
+/* routing */
+
+/* client: reagendar */
+let rg={day:0,slot:null};
+const renderRg=()=>{$('#rgDays').innerHTML=dayList().map((d,i)=>`<button type="button" class="chip" aria-pressed="${i===rg.day}" data-rgd="${i}">${i===0?'Hoy':fmtDay(d)}<b>${d.getDate()}</b></button>`).join('');
+  const taken=new Set(slotsBase.filter((_,i)=>(i*5+rg.day*2)%4===0));
+  $('#rgSlots').innerHTML=slotsBase.map(t=>`<button type="button" class="slot" ${taken.has(t)?'disabled':''} aria-pressed="${t===rg.slot}" data-rgs="${t}">${t}</button>`).join('');
+  $('#rgOk').disabled=!rg.slot;const d=dayList()[rg.day];$('#rgNew').textContent=rg.slot?`${rg.day===0?'Hoy':fmtDay(d)} ${d.getDate()} · ${rg.slot}`:'Escoge día y hora'};
+$('#v-client').addEventListener('click',e=>{const d=e.target.closest('[data-rgd]');if(d){rg={day:+d.dataset.rgd,slot:null};renderRg()}
+  const t=e.target.closest('[data-rgs]');if(t){rg.slot=t.dataset.rgs;renderRg()}});
+$('#rgOk').addEventListener('click',async()=>{await load($('#rgOk'),1000);const l=$('#rgNew').textContent;$('#apWhen').textContent=l;$('#rgNow').textContent=l;toast('Listo, tu cita pasó a '+l);rg={day:0,slot:null};renderRg();location.hash='mi-cita'});
+renderRg();
+/* client: perfil */
+$('#pfSave').addEventListener('click',async e=>{e.preventDefault();const ok=/^\S+@\S+\.\S+$/.test($('#pf-m').value);$('#pf-m-e').hidden=ok;if(!ok)return;await load($('#pfSave'));toast('Perfil guardado')});
+/* client: pagos */
+let cards=[{b:'VISA',c:'#1A1F71',l:'4242',e:'08/28',def:1},{b:'MC',c:'#EB001B',l:'8890',e:'02/27',def:0}];
+const renderPm=()=>{$('#pmList').innerHTML=cards.map((c,i)=>`<div class="pm ${c.def?'def':''}"><span class="brand" style="background:${c.c}">${c.b}</span><div><b style="font-weight:500">•••• ${c.l}</b><p class="small mut" style="margin:2px 0 0">Vence ${c.e}${c.def?' · Predeterminada':''}</p></div><div class="row" style="gap:6px">${c.def?'':`<button class="btn ghost sm" data-pdef="${i}">Usar esta</button>`}<button class="icon-btn" data-prm="${i}" aria-label="Quitar tarjeta ${c.l}"><i data-lucide="trash-2"></i></button></div></div>`).join('')||'<p class="empty" style="padding:16px">Sin tarjetas. Puedes pagar en la silla.</p>';icons()};
+$('#pmList').addEventListener('click',e=>{const d=e.target.closest('[data-pdef]');if(d){cards.forEach((c,i)=>c.def=i===+d.dataset.pdef?1:0);renderPm();toast('Tarjeta predeterminada cambiada')}
+  const r=e.target.closest('[data-prm]');if(r){const was=cards[+r.dataset.prm].def;cards.splice(+r.dataset.prm,1);if(was&&cards[0])cards[0].def=1;renderPm();toast('Tarjeta quitada')}});
+$('#addCardBtn').addEventListener('click',()=>{$('#cardForm').hidden=false;$('#cd-n').focus()});
+$('#cdCancel').addEventListener('click',()=>$('#cardForm').hidden=true);
+$('#cdSave').addEventListener('click',async e=>{e.preventDefault();const n=$('#cd-n').value.replace(/\D/g,'');const ok=n.length===16;$('#cd-n-e').hidden=ok;if(!ok)return;await load($('#cdSave'),1100);
+  cards.push({b:n[0]==='5'?'MC':'VISA',c:n[0]==='5'?'#EB001B':'#1A1F71',l:n.slice(-4),e:$('#cd-e').value||'12/29',def:cards.length?0:1});$('#cardForm').reset();$('#cardForm').hidden=true;renderPm();toast('Tarjeta guardada')});
+renderPm();
+$('#payRows').innerHTML=[['15 dic','Corte y trim','Membresía','$0'],['14 mar','Membresía Corte y trim','Visa •••• 4242','$5,340'],['02 mar','Corte de cabello','Efectivo','$350']].map(p=>`<tr><td data-l="Fecha">${p[0]}</td><td data-l="Concepto">${p[1]}</td><td data-l="Método">${p[2]}</td><td data-l="Monto"><b style="font-weight:500">${p[3]}</b></td><td class="td-act"><button class="icon-btn" data-soon aria-label="Descargar recibo"><i data-lucide="download"></i></button></td></tr>`).join('');
+
+/* admin: servicios */
+let svEdit=-1,svImg=null;
+const renderAdmSvcs=()=>{$('#svRows').innerHTML=svcs.map((s,i)=>`<tr><td data-l="Foto"><img class="thumb" src="${pic(s)}" alt=""></td><td data-l="Servicio"><b style="font-weight:500">${esc(s.n)}</b>${s.nw?' <span class="badge" style="color:var(--o);border-color:var(--o)">nuevo</span>':''}</td><td data-l="Categoría">${s.g}</td><td data-l="Precio">${money(s.p)}</td><td data-l="Duración">${s.min} min</td><td data-l="En la web"><label class="sw"><input type="checkbox" ${s.off?'':'checked'} data-svon="${i}" aria-label="Mostrar ${esc(s.n)} en la web"><i></i></label></td><td class="td-act"><button class="icon-btn" data-sved="${i}" aria-label="Editar ${esc(s.n)}"><i data-lucide="pencil"></i></button></td></tr>`).join('');
+  $('#mapRows').innerHTML=svcs.map(s=>`<div class="opt"><span>${esc(s.n)}</span><span class="row" style="gap:8px"><span class="small mut">ID</span><b style="font-weight:500;font-variant-numeric:tabular-nums">${s.aid}</b><i class="d" style="width:8px;height:8px;border-radius:50%;background:#1F9D5C"></i></span></div>`).join('');icons()};
+const refreshAll=()=>{renderSvcs();renderMenu();renderOpts();renderAdmSvcs()};
+const openSvc=i=>{svEdit=i;svImg=null;const s=svcs[i]||{};$('#svForm').reset();$('#svTitle').textContent=i<0?'Nuevo servicio':'Editar servicio';$('#svOkT').textContent=i<0?'Crear servicio':'Guardar cambios';
+  $('#sv-n').value=s.n||'';$('#sv-g').value=s.g||'Cabello';$('#sv-p').value=s.p||'';$('#sv-d').value=s.min||45;$('#sv-s').value=s.say||'';$('#sv-on').checked=!s.off;$('#sv-nw').checked=!!s.nw;
+  const pv=$('#svPrev');pv.hidden=i<0;if(i>=0)pv.src=pic(s);['sv-n-e','sv-p-e'].forEach(x=>$('#'+x).hidden=true);$('#dlgSvc').showModal();icons()};
+$('#newSvc').addEventListener('click',()=>openSvc(-1));
+$('#svRows').addEventListener('click',e=>{const b=e.target.closest('[data-sved]');if(b)openSvc(+b.dataset.sved)});
+$('#svRows').addEventListener('change',e=>{const t=e.target.closest('[data-svon]');if(t){svcs[+t.dataset.svon].off=!t.checked;refreshAll();toast(t.checked?'Visible en la web':'Oculto de la web')}});
+const takeFile=f=>{if(!f||!f.type.startsWith('image/'))return;const rd=new FileReader();rd.onload=()=>{svImg=rd.result;$('#svPrev').src=svImg;$('#svPrev').hidden=false};rd.readAsDataURL(f)};
+$('#sv-f').addEventListener('change',e=>takeFile(e.target.files[0]));
+['dragover','dragenter'].forEach(ev=>$('#svDrop').addEventListener(ev,e=>{e.preventDefault();$('#svDrop').classList.add('over')}));
+['dragleave','drop'].forEach(ev=>$('#svDrop').addEventListener(ev,e=>{e.preventDefault();$('#svDrop').classList.remove('over');if(ev==='drop')takeFile(e.dataTransfer.files[0])}));
+$('#svOk').addEventListener('click',async()=>{const n=$('#sv-n').value.trim(),p=+$('#sv-p').value.replace(/[^\d]/g,'');$('#sv-n-e').hidden=!!n;$('#sv-p-e').hidden=p>0;if(!n||!(p>0))return;
+  await load($('#svOk'),1100);const base=svEdit<0?{ph:'s-corte',ill:'tijeras',aid:101+svcs.length}:svcs[svEdit];
+  const o=Object.assign(base,{n,g:$('#sv-g').value,p,min:+$('#sv-d').value,say:$('#sv-s').value.trim()||'Pregúntale a tu barbero, te lo cuenta mejor.',off:!$('#sv-on').checked,nw:$('#sv-nw').checked?1:0});
+  if(svImg)o.src=svImg;if(svEdit<0)svcs.push(o);$('#dlgSvc').close();refreshAll();toast(svEdit<0?`${n} creado y enviado a Amelia`:`${n} actualizado`)});
+renderAdmSvcs();
+
+/* admin: integraciones */
+$('#amShow').addEventListener('click',()=>{const k=$('#am-k');k.type=k.type==='password'?'text':'password'});
+$('#amCopyW').addEventListener('click',()=>{navigator.clipboard?.writeText($('#am-w').value).catch(()=>{});toast('URL copiada')});
+$('#amTest').addEventListener('click',async()=>{const ok=/^https:\/\//.test($('#am-u').value);$('#am-u-e').hidden=ok;if(!ok)return;$('#amRes').hidden=true;await load($('#amTest'),1300);$('#amRes').hidden=false;toast('Amelia respondió bien')});
+$('#amSave').addEventListener('click',async e=>{e.preventDefault();const ok=/^https:\/\//.test($('#am-u').value);$('#am-u-e').hidden=ok;if(!ok)return;await load($('#amSave'));toast('Integración guardada')});
+$$('[data-conn]').forEach(b=>b.addEventListener('click',()=>toast(`Aquí se abre el login de ${b.dataset.conn} para autorizar a Ruge`)));
+
+const views={'menu':'v-menu','entrar':'v-login','mi-cita':'v-client','admin':'v-admin'};
+const route=()=>{const h=location.hash.slice(1);const [base,sub]=h.split('/');const v=views[base]||'v-home';$$('main').forEach(m=>m.hidden=m.id!==v);$('#navLogin').hidden=v!=='v-home';
+  if(v==='v-client'){const k=sub||'cita';$$('#v-client [data-sec]').forEach(x=>x.hidden=x.dataset.sec!==k);$$('.subnav a').forEach(a=>a.toggleAttribute('aria-current',a.getAttribute('href')==='#'+h));$$('.subnav a[aria-current]').forEach(a=>a.setAttribute('aria-current','page'))}
+  if(v==='v-admin'){const k=sub||'agenda';$$('[data-asec]').forEach(x=>x.hidden=x.dataset.asec!==k);$$('.side a[href^="#admin"]').forEach(a=>{a.removeAttribute('aria-current');if(a.getAttribute('href')==='#'+(sub?h:'admin'))a.setAttribute('aria-current','page')})}
+  if(v==='v-home'&&h&&h!=='inicio')document.getElementById(h)?.scrollIntoView();else window.scrollTo(0,0)};
+addEventListener('hashchange',route);route();icons();
+}
+</script>
+</body>
+</html>
